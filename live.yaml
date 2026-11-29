@@ -1,0 +1,162 @@
+# Live test for azure-network-security-group-v2, run by `python -m pyfsr.connector_live`
+# (wrapped by `make live INSTANCE=<alias>`). The Azure identity is the box's default configuration.
+# The subscription, resource group, lab NSG and test NSG come from scratch/seed.json (make seed); none of
+# those names is in this file.
+#
+# The test NSG is created, changed and deleted by the success ops (in that order, every run). The branches
+# reset their own state in before: and leave the lab NSG as they found it: the block rule is removed by the
+# last rollback, and the provision branches end with the test NSG absent.
+connector: azure-network-security-group-v2
+playbooks:
+  source: playbooks/playbooks.yaml
+  fsrpb_db: .cache/fsr_reference.db
+ops:
+  - op: health_check
+    params: {}
+  - op: list_of_subscriptions
+    params: {}
+  - op: get_subscription_info
+    params: {subscription_id: "${seed:nsg_subscription_id}"}
+  - op: list_of_locations
+    params: {subscription_id: "${seed:nsg_subscription_id}"}
+  - op: list_of_resource_groups
+    params: {subscription_id: "${seed:nsg_subscription_id}"}
+  - op: get_resource_group_info
+    params: {subscription_id: "${seed:nsg_subscription_id}", resource_group_name: "${seed:nsg_resource_group}"}
+  - op: list_of_network_security_groups
+    params: {subscription_id: "${seed:nsg_subscription_id}", resource_group_name: "${seed:nsg_resource_group}"}
+  - op: list_of_network_security_groups_only_names
+    params: {subscription_id: "${seed:nsg_subscription_id}", resource_group_name: "${seed:nsg_resource_group}"}
+  - op: get_network_security_group_info
+    params: {subscription_id: "${seed:nsg_subscription_id}", resource_group_name: "${seed:nsg_resource_group}", nsg_name: "${seed:nsg_name}"}
+  - op: list_of_rule_names_in_a_nsg
+    params: {subscription_id: "${seed:nsg_subscription_id}", resource_group_name: "${seed:nsg_resource_group}", nsg_name: "${seed:nsg_name}"}
+  - op: create_network_security_group
+    params:
+      subscription_id: "${seed:nsg_subscription_id}"
+      resource_group_name: "${seed:nsg_resource_group}"
+      nsg_name: "${seed:nsg_test_name}"
+      location: "${seed:nsg_location}"
+      security_rules:
+        - {name: block-example-range, priority: 300, direction: Inbound, access: Deny, protocol: Tcp, source_address_prefix: "203.0.113.0/24", destination_address_prefix: "*", source_port_range: "*", destination_port_range: "445", description: "Example rule"}
+    note: "test NSG created with one rule"
+  - op: update_network_security_group
+    params:
+      subscription_id: "${seed:nsg_subscription_id}"
+      resource_group_name: "${seed:nsg_resource_group}"
+      nsg_name: "${seed:nsg_test_name}"
+      operation_to_perform_on_network_security_group: Add Rules
+      security_rules:
+        - {name: block-example-host, priority: 290, direction: Inbound, access: Deny, protocol: Tcp, source_address_prefix: "203.0.113.10", destination_address_prefix: "*", source_port_range: "*", destination_port_range: "*", description: "Example rule"}
+  - op: update_network_security_group
+    id: update_network_security_group_delete_rules
+    params:
+      subscription_id: "${seed:nsg_subscription_id}"
+      resource_group_name: "${seed:nsg_resource_group}"
+      nsg_name: "${seed:nsg_test_name}"
+      operation_to_perform_on_network_security_group: Delete Rules
+      rules_to_delete: [block-example-host]
+  - op: execute_api_request
+    params: {endpoint: "/subscriptions/${seed:nsg_subscription_id}/resourceGroups/${seed:nsg_resource_group}?api-version=2021-04-01", method: GET}
+    note: "the resource group through the generic pass-through"
+  - op: delete_network_security_group
+    params: {subscription_id: "${seed:nsg_subscription_id}", resource_group_name: "${seed:nsg_resource_group}", nsg_name: "${seed:nsg_test_name}"}
+    note: "test NSG deleted (Azure deletes asynchronously)"
+  - op: get_subscription_info
+    id: get_subscription_info_unknown
+    params: {subscription_id: "11111111-2222-4333-8444-555555555555"}
+    expect: error
+    expect_error: "SubscriptionNotFound"
+    note: "404: a well-formed subscription the app cannot see"
+  - op: get_resource_group_info
+    id: get_resource_group_info_missing
+    params: {subscription_id: "${seed:nsg_subscription_id}", resource_group_name: rg-does-not-exist-example}
+    expect: error
+    expect_error: "AuthorizationFailed"
+    note: "403: the app holds no read scope on a resource group that does not exist"
+  - op: get_network_security_group_info
+    id: get_network_security_group_info_missing
+    params: {subscription_id: "${seed:nsg_subscription_id}", resource_group_name: "${seed:nsg_resource_group}", nsg_name: nsg-does-not-exist-example}
+    expect: error
+    expect_error: "404"
+  - op: list_of_rule_names_in_a_nsg
+    id: list_of_rule_names_in_a_nsg_missing
+    params: {subscription_id: "${seed:nsg_subscription_id}", resource_group_name: "${seed:nsg_resource_group}", nsg_name: nsg-does-not-exist-example}
+    expect: error
+    expect_error: "404"
+  - op: update_network_security_group
+    id: update_network_security_group_missing
+    params:
+      subscription_id: "${seed:nsg_subscription_id}"
+      resource_group_name: "${seed:nsg_resource_group}"
+      nsg_name: nsg-does-not-exist-example
+      operation_to_perform_on_network_security_group: Add Rules
+      security_rules:
+        - {name: x, priority: 290, direction: Inbound, access: Deny, protocol: Tcp, source_address_prefix: "203.0.113.10", destination_address_prefix: "*", source_port_range: "*", destination_port_range: "*", description: "Example rule"}
+    expect: error
+    expect_error: "404"
+  - op: delete_network_security_group
+    id: delete_network_security_group_unknown_subscription
+    params: {subscription_id: "11111111-2222-4333-8444-555555555555", resource_group_name: "${seed:nsg_resource_group}", nsg_name: "${seed:nsg_name}"}
+    expect: error
+    expect_error: "SubscriptionNotFound"
+branches:
+  - name: inventory_found
+    playbook: "NSG Inventory Check"
+    collection: "Azure Network Security Group v2 - use cases"
+    env: {subscription_id: "${seed:nsg_subscription_id}", resource_group_name: "${seed:nsg_resource_group}", nsg_name: "${seed:nsg_name}"}
+    expect_step: "Mark Found"
+    expect_outcome: found
+  - name: inventory_missing
+    playbook: "NSG Inventory Check"
+    collection: "Azure Network Security Group v2 - use cases"
+    env: {subscription_id: "${seed:nsg_subscription_id}", resource_group_name: "${seed:nsg_resource_group}", nsg_name: nsg-does-not-exist-example}
+    expect_step: "Mark Missing"
+    expect_outcome: missing
+  - name: rollback_not_blocked
+    playbook: "NSG Roll Back IP Block"
+    collection: "Azure Network Security Group v2 - use cases"
+    env: {subscription_id: "${seed:nsg_subscription_id}", resource_group_name: "${seed:nsg_resource_group}", nsg_name: "${seed:nsg_name}", ip_address: "203.0.113.10"}
+    expect_step: "Mark Not Blocked"
+    expect_outcome: not_blocked
+  - name: block_new
+    playbook: "NSG Block Source IP"
+    collection: "Azure Network Security Group v2 - use cases"
+    env: {subscription_id: "${seed:nsg_subscription_id}", resource_group_name: "${seed:nsg_resource_group}", nsg_name: "${seed:nsg_name}", ip_address: "203.0.113.10", priority: "200"}
+    expect_step: "Mark Blocked"
+    expect_outcome: blocked
+  - name: block_already_blocked
+    playbook: "NSG Block Source IP"
+    collection: "Azure Network Security Group v2 - use cases"
+    env: {subscription_id: "${seed:nsg_subscription_id}", resource_group_name: "${seed:nsg_resource_group}", nsg_name: "${seed:nsg_name}", ip_address: "203.0.113.10", priority: "200"}
+    expect_step: "Mark Already Blocked"
+    expect_outcome: already_blocked
+  - name: rollback_rolled_back
+    playbook: "NSG Roll Back IP Block"
+    collection: "Azure Network Security Group v2 - use cases"
+    env: {subscription_id: "${seed:nsg_subscription_id}", resource_group_name: "${seed:nsg_resource_group}", nsg_name: "${seed:nsg_name}", ip_address: "203.0.113.10"}
+    expect_step: "Mark Rolled Back"
+    expect_outcome: rolled_back
+  - name: provision_already_present
+    playbook: "NSG Provision and Retire"
+    collection: "Azure Network Security Group v2 - use cases"
+    before:
+      - {op: create_network_security_group, id: provision_present_create, params: {subscription_id: "${seed:nsg_subscription_id}", resource_group_name: "${seed:nsg_resource_group}", nsg_name: "${seed:nsg_test_name}", location: "${seed:nsg_location}"}}
+    env: {subscription_id: "${seed:nsg_subscription_id}", resource_group_name: "${seed:nsg_resource_group}", nsg_name: "${seed:nsg_test_name}", location: "${seed:nsg_location}"}
+    expect_step: "Mark Already Present"
+    expect_outcome: already_present
+  - name: provision_retired
+    playbook: "NSG Provision and Retire"
+    collection: "Azure Network Security Group v2 - use cases"
+    before:
+      - {op: delete_network_security_group, id: provision_retired_clear, params: {subscription_id: "${seed:nsg_subscription_id}", resource_group_name: "${seed:nsg_resource_group}", nsg_name: "${seed:nsg_test_name}"}}
+    env: {subscription_id: "${seed:nsg_subscription_id}", resource_group_name: "${seed:nsg_resource_group}", nsg_name: "${seed:nsg_test_name}", location: "${seed:nsg_location}"}
+    expect_step: "Mark Retired"
+    expect_outcome: retired
+not_live_testable:
+  - item: "401 under a configuration with a wrong client secret"
+    reason: "needs a second configuration on the box; tools/capture_nsg.py captures the 401 with a wrong secret"
+  - item: "HTTP 429 from Azure Resource Manager"
+    reason: "throttling cannot be provoked on demand; the 429 mock is synthetic"
+  - item: "the block playbook stopping HTTPS from a blocked address"
+    reason: "a deny rule only applies to traffic no lower-numbered allow rule matches; the lab NSG's HTTPS allow rule is lower-numbered, so this is a property of the NSG, documented in the README"

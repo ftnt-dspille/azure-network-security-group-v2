@@ -131,3 +131,12 @@ a fixture carries an identifier that was not sanitised.
 
 `scripts/package.sh` builds `dist/azure-network-security-group-v2-<version>.tgz`. The bundle excludes the
 tests, tools, fixtures and this README.
+
+### Make targets
+
+- `make test`: offline suite with the coverage gate (`COV_MIN`, default 80). No Azure call.
+- `make seed`: NSG_SEED_* names from the environment; creates or updates the lab NSG and writes `scratch/seed.json`.
+- `make warm INSTANCE=<alias>`: writes `.cache/fsr_reference.db`, the box's catalog copy for the playbook compile.
+- `make live INSTANCE=<alias>`: installs the staged connector if the box does not serve it, compiles and deploys
+  the playbooks, runs every operation and branch in `live.yaml`, and writes `docs/live-record.json`. Add
+  `LIVE_ENV=<envrun file>` for credentials and `PYFSR="-e /path/to/pyfsr"` for a local pyfsr build.

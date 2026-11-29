@@ -34,3 +34,13 @@ az network nsg rule create --resource-group "$RG" --nsg-name "$NSG" --name deny-
   --source-address-prefixes '*' --destination-port-ranges 23 --output none
 
 az network nsg rule list --resource-group "$RG" --nsg-name "$NSG" --query "[].{name:name,priority:priority}" -o table
+
+# Test NSG name for the live provision and retire branch (created and deleted by the live run, never seeded here).
+TEST_NSG="${NSG_SEED_TEST_NSG:?set NSG_SEED_TEST_NSG to the name of the NSG the live test may create and delete}"
+
+# Seed file for the live harness (scratch/ is gitignored): only the names the live.yaml placeholders read.
+SEED_FILE="$(cd "$(dirname "$0")/.." && pwd)/scratch/seed.json"
+mkdir -p "$(dirname "$SEED_FILE")"
+printf '{\n  "nsg_subscription_id": "%s",\n  "nsg_resource_group": "%s",\n  "nsg_name": "%s",\n  "nsg_test_name": "%s",\n  "nsg_location": "%s"\n}\n' \
+  "$SUB" "$RG" "$NSG" "$TEST_NSG" "$LOC" > "$SEED_FILE"
+echo "seed: wrote $SEED_FILE"
