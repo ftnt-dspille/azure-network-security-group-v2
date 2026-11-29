@@ -25,6 +25,8 @@ INFO = json.loads((REPO / "info.json").read_text())
 OPS = [o["operation"] for o in INFO["operations"]]
 LIVE = REPO / "fixtures" / "live"
 REQUIRED_STATUS = ("400", "401", "403", "404", "429")
+# Real lab resource names come from the environment at test time, never from tracked source.
+LAB_NAMES = [v for v in (os.environ.get(k) for k in ("NSG_LAB_RESOURCE_GROUP", "NSG_LAB_NSG_NAME", "NSG_LAB_TEST_NSG_NAME", "NSG_LAB_SUBSCRIPTION_ID")) if v]
 
 
 
