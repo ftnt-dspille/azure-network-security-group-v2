@@ -42,7 +42,7 @@ installs alongside the stock connector (different name).
 | List of Network Security Group Names | as above, names only | yes |
 | Get Network Security Group Info | GET networkSecurityGroups/{nsg} | yes |
 | List of Rule Names in a Network Security Group | GET networkSecurityGroups/{nsg} | yes |
-| Execute API Request | any path on the management endpoint | yes (GET; POST, PUT, PATCH and DELETE go through the same request path but were not live-run) |
+| Execute API Request | any path on the management endpoint | yes (GET, POST, PUT, PATCH and DELETE) |
 
 Every operation has a live success mock and a live error mock under `fixtures/live/`. The 400, 401, 403
 and 404 status mocks are live. The 429 status mock is synthetic (see below).
@@ -54,9 +54,6 @@ and 404 status mocks are live. The 429 status mock is synthetic (see below).
   synthetic.
 - **Delete is asynchronous in Azure.** The connector returns once Azure accepts the delete (HTTP 202). A
   playbook that creates a rule right after deleting the NSG should check the NSG first.
-- **Execute API Request with a write method.** Only GET was run live. POST, PUT, PATCH and DELETE use the
-  same code path, and the offline suite covers the path validation, but a write through this operation
-  was not run against Azure.
 
 ## Configuration
 

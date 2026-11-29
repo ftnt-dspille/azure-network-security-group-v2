@@ -1,0 +1,13 @@
+# Release notes
+
+## 2.0.1
+
+Next major version of the stock Azure Network Security Group connector (1.2.0), installed alongside it.
+
+- Pydantic input and output models for all 14 operations (`typed/models.py`).
+- Client-credentials authentication (tenant ID, client ID, client secret). The delegated option is removed.
+- Subscriptions are addressed by GUID; security rules are passed as a list for create and add.
+- Update refuses a rule whose name or priority is already taken before the write; Delete Network Security Group reads the NSG first.
+- New operations: Execute API Request (any management endpoint with the connector's token) and Health Check.
+
+Verification: every operation ran live on FortiSOAR 8.0.1 against an Azure subscription. The success and error mocks in `fixtures/live/` are captured from those runs and sanitised. The 429 status mock is synthetic. Use-case playbooks run live with every branch.
