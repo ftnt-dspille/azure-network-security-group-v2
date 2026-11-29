@@ -1,0 +1,15 @@
+{
+  "source": "synthetic",
+  "status": 429,
+  "note": "Documented Azure Resource Manager throttling response; not captured live (cannot be provoked on demand).",
+  "arm": [
+    {
+      "method": "GET",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups",
+      "query": {"api-version": "2021-04-01"},
+      "status": 429,
+      "body": {"error": {"code": "TooManyRequests", "message": "The request is throttled. Retry after the time in the Retry-After header."}}
+    }
+  ],
+  "error": "Azure returned HTTP 429 TooManyRequests: The request is throttled. Retry after the time in the Retry-After header."
+}

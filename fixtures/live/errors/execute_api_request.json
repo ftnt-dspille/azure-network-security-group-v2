@@ -1,0 +1,33 @@
+{
+  "arm": [
+    {
+      "body": {
+        "access_token": "redacted",
+        "expires_in": 3599,
+        "token_type": "Bearer"
+      },
+      "method": "POST",
+      "path": "/{tenant}/oauth2/v2.0/token",
+      "query": {},
+      "status": 200,
+      "token": true
+    },
+    {
+      "body": "{\"error\":{\"code\":\"InvalidApiVersionParameter\",\"message\":\"The api-version '1999-01-01' is invalid. The supported versions are '2026-06-01,2025-04-01,2025-03-01,2024-10-01-preview,2024-11-01,2024-08-01,2024-07-01,2024-06-01-preview,2024-03-01,2023-07-01,2023-07-01-preview,2023-03-01-preview,2022-12-01,2022-11-01-preview,2022-09-01,2022-06-01,2022-05-01,2022-03-01-preview,2022-01-01,2021-04-01,2021-01-01,2020-10-01,2020-09-01,2020-08-01,2020-07-01,2020-06-01,2020-05-01,2020-01-01,2019-11-01,2019-10-01,2019-09-01,2019-08-01,2019-07-01,2019-06-01,2019-05-10,2019-05-01,2019-03-01,2018-11-01,2018-09-01,2018-08-01,2018-07-01,2018-06-01,2018-05-01,2018-02-01,2018-01-01,2017-12-01,2017-08-01,2017-06-01,2017-05-10,2017-05-01,2017-03-01,2016-09-01,2016-07-01,2016-06-01,2016-02-01,2015-11-01,2015-01-01,2014-04-01-preview,2014-04-01,2014-01-01,2013-03-01,2014-02-26,2014-04'.\"}}",
+      "method": "GET",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups",
+      "query": {
+        "api-version": "1999-01-01"
+      },
+      "status": 400
+    }
+  ],
+  "error": "Azure returned HTTP 400 {\"error\":{\"code\":\"InvalidApiVersionParameter\",\"message\":\"The api-version '1999-01-01' is invalid. The supported versions are '2026-06-01,2025-04-01,2025-03-01,2024-10-01-preview,2024-11-01,2024-08-01,2024-07-01,2024-06-01-preview,2024-03-01,2023-07-01,2023-07-01-preview,2023-03-01-preview,2022-12-01",
+  "input": {
+    "endpoint": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups?api-version=1999-01-01",
+    "method": "GET"
+  },
+  "operation": "execute_api_request",
+  "source": "live",
+  "status": 400
+}

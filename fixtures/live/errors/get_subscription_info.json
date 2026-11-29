@@ -1,0 +1,37 @@
+{
+  "arm": [
+    {
+      "body": {
+        "access_token": "redacted",
+        "expires_in": 3599,
+        "token_type": "Bearer"
+      },
+      "method": "POST",
+      "path": "/{tenant}/oauth2/v2.0/token",
+      "query": {},
+      "status": 200,
+      "token": true
+    },
+    {
+      "body": {
+        "error": {
+          "code": "SubscriptionNotFound",
+          "message": "The subscription '11111111-2222-4333-8444-555555555555' could not be found."
+        }
+      },
+      "method": "GET",
+      "path": "/subscriptions/11111111-2222-4333-8444-555555555555",
+      "query": {
+        "api-version": "2022-12-01"
+      },
+      "status": 404
+    }
+  ],
+  "error": "Azure returned HTTP 404 SubscriptionNotFound: The subscription '11111111-2222-4333-8444-555555555555' could not be found.",
+  "input": {
+    "subscription_id": "11111111-2222-4333-8444-555555555555"
+  },
+  "operation": "get_subscription_info",
+  "source": "live",
+  "status": 404
+}

@@ -1,0 +1,574 @@
+{
+  "arm": [
+    {
+      "body": {
+        "access_token": "redacted",
+        "expires_in": 3599,
+        "token_type": "Bearer"
+      },
+      "method": "POST",
+      "path": "/{tenant}/oauth2/v2.0/token",
+      "query": {},
+      "status": 200,
+      "token": true
+    },
+    {
+      "body": {
+        "etag": "W/\"e041d496-150b-5745-b9cd-2f39c74e979f\"",
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created",
+        "location": "eastus",
+        "name": "nsg-example-created",
+        "properties": {
+          "defaultSecurityRules": [
+            {
+              "etag": "W/\"e041d496-150b-5745-b9cd-2f39c74e979f\"",
+              "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created/defaultSecurityRules/AllowVnetInBound",
+              "name": "AllowVnetInBound",
+              "properties": {
+                "access": "Allow",
+                "description": "Allow inbound traffic from all VMs in VNET",
+                "destinationAddressPrefix": "VirtualNetwork",
+                "destinationAddressPrefixes": [],
+                "destinationPortRange": "*",
+                "destinationPortRanges": [],
+                "direction": "Inbound",
+                "priority": 65000,
+                "protocol": "*",
+                "provisioningState": "Succeeded",
+                "sourceAddressPrefix": "VirtualNetwork",
+                "sourceAddressPrefixes": [],
+                "sourcePortRange": "*",
+                "sourcePortRanges": []
+              },
+              "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+            },
+            {
+              "etag": "W/\"e041d496-150b-5745-b9cd-2f39c74e979f\"",
+              "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created/defaultSecurityRules/AllowAzureLoadBalancerInBound",
+              "name": "AllowAzureLoadBalancerInBound",
+              "properties": {
+                "access": "Allow",
+                "description": "Allow inbound traffic from azure load balancer",
+                "destinationAddressPrefix": "*",
+                "destinationAddressPrefixes": [],
+                "destinationPortRange": "*",
+                "destinationPortRanges": [],
+                "direction": "Inbound",
+                "priority": 65001,
+                "protocol": "*",
+                "provisioningState": "Succeeded",
+                "sourceAddressPrefix": "AzureLoadBalancer",
+                "sourceAddressPrefixes": [],
+                "sourcePortRange": "*",
+                "sourcePortRanges": []
+              },
+              "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+            },
+            {
+              "etag": "W/\"e041d496-150b-5745-b9cd-2f39c74e979f\"",
+              "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created/defaultSecurityRules/DenyAllInBound",
+              "name": "DenyAllInBound",
+              "properties": {
+                "access": "Deny",
+                "description": "Deny all inbound traffic",
+                "destinationAddressPrefix": "*",
+                "destinationAddressPrefixes": [],
+                "destinationPortRange": "*",
+                "destinationPortRanges": [],
+                "direction": "Inbound",
+                "priority": 65500,
+                "protocol": "*",
+                "provisioningState": "Succeeded",
+                "sourceAddressPrefix": "*",
+                "sourceAddressPrefixes": [],
+                "sourcePortRange": "*",
+                "sourcePortRanges": []
+              },
+              "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+            },
+            {
+              "etag": "W/\"e041d496-150b-5745-b9cd-2f39c74e979f\"",
+              "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created/defaultSecurityRules/AllowVnetOutBound",
+              "name": "AllowVnetOutBound",
+              "properties": {
+                "access": "Allow",
+                "description": "Allow outbound traffic from all VMs to all VMs in VNET",
+                "destinationAddressPrefix": "VirtualNetwork",
+                "destinationAddressPrefixes": [],
+                "destinationPortRange": "*",
+                "destinationPortRanges": [],
+                "direction": "Outbound",
+                "priority": 65000,
+                "protocol": "*",
+                "provisioningState": "Succeeded",
+                "sourceAddressPrefix": "VirtualNetwork",
+                "sourceAddressPrefixes": [],
+                "sourcePortRange": "*",
+                "sourcePortRanges": []
+              },
+              "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+            },
+            {
+              "etag": "W/\"e041d496-150b-5745-b9cd-2f39c74e979f\"",
+              "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created/defaultSecurityRules/AllowInternetOutBound",
+              "name": "AllowInternetOutBound",
+              "properties": {
+                "access": "Allow",
+                "description": "Allow outbound traffic from all VMs to Internet",
+                "destinationAddressPrefix": "Internet",
+                "destinationAddressPrefixes": [],
+                "destinationPortRange": "*",
+                "destinationPortRanges": [],
+                "direction": "Outbound",
+                "priority": 65001,
+                "protocol": "*",
+                "provisioningState": "Succeeded",
+                "sourceAddressPrefix": "*",
+                "sourceAddressPrefixes": [],
+                "sourcePortRange": "*",
+                "sourcePortRanges": []
+              },
+              "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+            },
+            {
+              "etag": "W/\"e041d496-150b-5745-b9cd-2f39c74e979f\"",
+              "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created/defaultSecurityRules/DenyAllOutBound",
+              "name": "DenyAllOutBound",
+              "properties": {
+                "access": "Deny",
+                "description": "Deny all outbound traffic",
+                "destinationAddressPrefix": "*",
+                "destinationAddressPrefixes": [],
+                "destinationPortRange": "*",
+                "destinationPortRanges": [],
+                "direction": "Outbound",
+                "priority": 65500,
+                "protocol": "*",
+                "provisioningState": "Succeeded",
+                "sourceAddressPrefix": "*",
+                "sourceAddressPrefixes": [],
+                "sourcePortRange": "*",
+                "sourcePortRanges": []
+              },
+              "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+            }
+          ],
+          "provisioningState": "Succeeded",
+          "resourceGuid": "b82b38b7-e876-50cf-8d5c-8cd6eec0941d",
+          "securityRules": [
+            {
+              "etag": "W/\"e041d496-150b-5745-b9cd-2f39c74e979f\"",
+              "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created/securityRules/block-example-range",
+              "name": "block-example-range",
+              "properties": {
+                "access": "Deny",
+                "description": "Example rule",
+                "destinationAddressPrefix": "*",
+                "destinationAddressPrefixes": [],
+                "destinationPortRange": "445",
+                "destinationPortRanges": [],
+                "direction": "Inbound",
+                "priority": 300,
+                "protocol": "Tcp",
+                "provisioningState": "Succeeded",
+                "sourceAddressPrefix": "203.0.113.0/24",
+                "sourceAddressPrefixes": [],
+                "sourcePortRange": "*",
+                "sourcePortRanges": []
+              },
+              "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+            },
+            {
+              "etag": "W/\"e041d496-150b-5745-b9cd-2f39c74e979f\"",
+              "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created/securityRules/block-example-host",
+              "name": "block-example-host",
+              "properties": {
+                "access": "Deny",
+                "description": "Example rule",
+                "destinationAddressPrefix": "*",
+                "destinationAddressPrefixes": [],
+                "destinationPortRange": "*",
+                "destinationPortRanges": [],
+                "direction": "Inbound",
+                "priority": 290,
+                "protocol": "Tcp",
+                "provisioningState": "Succeeded",
+                "sourceAddressPrefix": "203.0.113.10",
+                "sourceAddressPrefixes": [],
+                "sourcePortRange": "*",
+                "sourcePortRanges": []
+              },
+              "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+            }
+          ]
+        },
+        "type": "Microsoft.Network/networkSecurityGroups"
+      },
+      "method": "GET",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created",
+      "query": {
+        "api-version": "2024-05-01"
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "etag": "W/\"c28e0c22-5bae-5f04-b974-ed557c7c9e73\"",
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created",
+        "location": "eastus",
+        "name": "nsg-example-created",
+        "properties": {
+          "defaultSecurityRules": [
+            {
+              "etag": "W/\"c28e0c22-5bae-5f04-b974-ed557c7c9e73\"",
+              "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created/defaultSecurityRules/AllowVnetInBound",
+              "name": "AllowVnetInBound",
+              "properties": {
+                "access": "Allow",
+                "description": "Allow inbound traffic from all VMs in VNET",
+                "destinationAddressPrefix": "VirtualNetwork",
+                "destinationAddressPrefixes": [],
+                "destinationPortRange": "*",
+                "destinationPortRanges": [],
+                "direction": "Inbound",
+                "priority": 65000,
+                "protocol": "*",
+                "provisioningState": "Updating",
+                "sourceAddressPrefix": "VirtualNetwork",
+                "sourceAddressPrefixes": [],
+                "sourcePortRange": "*",
+                "sourcePortRanges": []
+              },
+              "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+            },
+            {
+              "etag": "W/\"c28e0c22-5bae-5f04-b974-ed557c7c9e73\"",
+              "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created/defaultSecurityRules/AllowAzureLoadBalancerInBound",
+              "name": "AllowAzureLoadBalancerInBound",
+              "properties": {
+                "access": "Allow",
+                "description": "Allow inbound traffic from azure load balancer",
+                "destinationAddressPrefix": "*",
+                "destinationAddressPrefixes": [],
+                "destinationPortRange": "*",
+                "destinationPortRanges": [],
+                "direction": "Inbound",
+                "priority": 65001,
+                "protocol": "*",
+                "provisioningState": "Updating",
+                "sourceAddressPrefix": "AzureLoadBalancer",
+                "sourceAddressPrefixes": [],
+                "sourcePortRange": "*",
+                "sourcePortRanges": []
+              },
+              "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+            },
+            {
+              "etag": "W/\"c28e0c22-5bae-5f04-b974-ed557c7c9e73\"",
+              "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created/defaultSecurityRules/DenyAllInBound",
+              "name": "DenyAllInBound",
+              "properties": {
+                "access": "Deny",
+                "description": "Deny all inbound traffic",
+                "destinationAddressPrefix": "*",
+                "destinationAddressPrefixes": [],
+                "destinationPortRange": "*",
+                "destinationPortRanges": [],
+                "direction": "Inbound",
+                "priority": 65500,
+                "protocol": "*",
+                "provisioningState": "Updating",
+                "sourceAddressPrefix": "*",
+                "sourceAddressPrefixes": [],
+                "sourcePortRange": "*",
+                "sourcePortRanges": []
+              },
+              "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+            },
+            {
+              "etag": "W/\"c28e0c22-5bae-5f04-b974-ed557c7c9e73\"",
+              "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created/defaultSecurityRules/AllowVnetOutBound",
+              "name": "AllowVnetOutBound",
+              "properties": {
+                "access": "Allow",
+                "description": "Allow outbound traffic from all VMs to all VMs in VNET",
+                "destinationAddressPrefix": "VirtualNetwork",
+                "destinationAddressPrefixes": [],
+                "destinationPortRange": "*",
+                "destinationPortRanges": [],
+                "direction": "Outbound",
+                "priority": 65000,
+                "protocol": "*",
+                "provisioningState": "Updating",
+                "sourceAddressPrefix": "VirtualNetwork",
+                "sourceAddressPrefixes": [],
+                "sourcePortRange": "*",
+                "sourcePortRanges": []
+              },
+              "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+            },
+            {
+              "etag": "W/\"c28e0c22-5bae-5f04-b974-ed557c7c9e73\"",
+              "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created/defaultSecurityRules/AllowInternetOutBound",
+              "name": "AllowInternetOutBound",
+              "properties": {
+                "access": "Allow",
+                "description": "Allow outbound traffic from all VMs to Internet",
+                "destinationAddressPrefix": "Internet",
+                "destinationAddressPrefixes": [],
+                "destinationPortRange": "*",
+                "destinationPortRanges": [],
+                "direction": "Outbound",
+                "priority": 65001,
+                "protocol": "*",
+                "provisioningState": "Updating",
+                "sourceAddressPrefix": "*",
+                "sourceAddressPrefixes": [],
+                "sourcePortRange": "*",
+                "sourcePortRanges": []
+              },
+              "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+            },
+            {
+              "etag": "W/\"c28e0c22-5bae-5f04-b974-ed557c7c9e73\"",
+              "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created/defaultSecurityRules/DenyAllOutBound",
+              "name": "DenyAllOutBound",
+              "properties": {
+                "access": "Deny",
+                "description": "Deny all outbound traffic",
+                "destinationAddressPrefix": "*",
+                "destinationAddressPrefixes": [],
+                "destinationPortRange": "*",
+                "destinationPortRanges": [],
+                "direction": "Outbound",
+                "priority": 65500,
+                "protocol": "*",
+                "provisioningState": "Updating",
+                "sourceAddressPrefix": "*",
+                "sourceAddressPrefixes": [],
+                "sourcePortRange": "*",
+                "sourcePortRanges": []
+              },
+              "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+            }
+          ],
+          "provisioningState": "Updating",
+          "resourceGuid": "b82b38b7-e876-50cf-8d5c-8cd6eec0941d",
+          "securityRules": [
+            {
+              "etag": "W/\"c28e0c22-5bae-5f04-b974-ed557c7c9e73\"",
+              "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created/securityRules/block-example-range",
+              "name": "block-example-range",
+              "properties": {
+                "access": "Deny",
+                "description": "Example rule",
+                "destinationAddressPrefix": "*",
+                "destinationAddressPrefixes": [],
+                "destinationPortRange": "445",
+                "destinationPortRanges": [],
+                "direction": "Inbound",
+                "priority": 300,
+                "protocol": "Tcp",
+                "provisioningState": "Updating",
+                "sourceAddressPrefix": "203.0.113.0/24",
+                "sourceAddressPrefixes": [],
+                "sourcePortRange": "*",
+                "sourcePortRanges": []
+              },
+              "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+            }
+          ]
+        },
+        "type": "Microsoft.Network/networkSecurityGroups"
+      },
+      "method": "PUT",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created",
+      "query": {
+        "api-version": "2024-05-01"
+      },
+      "status": 200
+    }
+  ],
+  "input": {
+    "nsg_name": "nsg-example-created",
+    "operation_to_perform_on_network_security_group": "Delete Rules",
+    "resource_group_name": "rg-example-lab",
+    "rules_to_delete": [
+      "block-example-host"
+    ],
+    "subscription_id": "00000000-0000-0000-0000-000000000000"
+  },
+  "operation": "update_network_security_group",
+  "output": {
+    "etag": "W/\"c28e0c22-5bae-5f04-b974-ed557c7c9e73\"",
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created",
+    "location": "eastus",
+    "name": "nsg-example-created",
+    "properties": {
+      "defaultSecurityRules": [
+        {
+          "etag": "W/\"c28e0c22-5bae-5f04-b974-ed557c7c9e73\"",
+          "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created/defaultSecurityRules/AllowVnetInBound",
+          "name": "AllowVnetInBound",
+          "properties": {
+            "access": "Allow",
+            "description": "Allow inbound traffic from all VMs in VNET",
+            "destinationAddressPrefix": "VirtualNetwork",
+            "destinationAddressPrefixes": [],
+            "destinationPortRange": "*",
+            "destinationPortRanges": [],
+            "direction": "Inbound",
+            "priority": 65000,
+            "protocol": "*",
+            "provisioningState": "Updating",
+            "sourceAddressPrefix": "VirtualNetwork",
+            "sourceAddressPrefixes": [],
+            "sourcePortRange": "*",
+            "sourcePortRanges": []
+          },
+          "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+        },
+        {
+          "etag": "W/\"c28e0c22-5bae-5f04-b974-ed557c7c9e73\"",
+          "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created/defaultSecurityRules/AllowAzureLoadBalancerInBound",
+          "name": "AllowAzureLoadBalancerInBound",
+          "properties": {
+            "access": "Allow",
+            "description": "Allow inbound traffic from azure load balancer",
+            "destinationAddressPrefix": "*",
+            "destinationAddressPrefixes": [],
+            "destinationPortRange": "*",
+            "destinationPortRanges": [],
+            "direction": "Inbound",
+            "priority": 65001,
+            "protocol": "*",
+            "provisioningState": "Updating",
+            "sourceAddressPrefix": "AzureLoadBalancer",
+            "sourceAddressPrefixes": [],
+            "sourcePortRange": "*",
+            "sourcePortRanges": []
+          },
+          "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+        },
+        {
+          "etag": "W/\"c28e0c22-5bae-5f04-b974-ed557c7c9e73\"",
+          "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created/defaultSecurityRules/DenyAllInBound",
+          "name": "DenyAllInBound",
+          "properties": {
+            "access": "Deny",
+            "description": "Deny all inbound traffic",
+            "destinationAddressPrefix": "*",
+            "destinationAddressPrefixes": [],
+            "destinationPortRange": "*",
+            "destinationPortRanges": [],
+            "direction": "Inbound",
+            "priority": 65500,
+            "protocol": "*",
+            "provisioningState": "Updating",
+            "sourceAddressPrefix": "*",
+            "sourceAddressPrefixes": [],
+            "sourcePortRange": "*",
+            "sourcePortRanges": []
+          },
+          "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+        },
+        {
+          "etag": "W/\"c28e0c22-5bae-5f04-b974-ed557c7c9e73\"",
+          "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created/defaultSecurityRules/AllowVnetOutBound",
+          "name": "AllowVnetOutBound",
+          "properties": {
+            "access": "Allow",
+            "description": "Allow outbound traffic from all VMs to all VMs in VNET",
+            "destinationAddressPrefix": "VirtualNetwork",
+            "destinationAddressPrefixes": [],
+            "destinationPortRange": "*",
+            "destinationPortRanges": [],
+            "direction": "Outbound",
+            "priority": 65000,
+            "protocol": "*",
+            "provisioningState": "Updating",
+            "sourceAddressPrefix": "VirtualNetwork",
+            "sourceAddressPrefixes": [],
+            "sourcePortRange": "*",
+            "sourcePortRanges": []
+          },
+          "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+        },
+        {
+          "etag": "W/\"c28e0c22-5bae-5f04-b974-ed557c7c9e73\"",
+          "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created/defaultSecurityRules/AllowInternetOutBound",
+          "name": "AllowInternetOutBound",
+          "properties": {
+            "access": "Allow",
+            "description": "Allow outbound traffic from all VMs to Internet",
+            "destinationAddressPrefix": "Internet",
+            "destinationAddressPrefixes": [],
+            "destinationPortRange": "*",
+            "destinationPortRanges": [],
+            "direction": "Outbound",
+            "priority": 65001,
+            "protocol": "*",
+            "provisioningState": "Updating",
+            "sourceAddressPrefix": "*",
+            "sourceAddressPrefixes": [],
+            "sourcePortRange": "*",
+            "sourcePortRanges": []
+          },
+          "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+        },
+        {
+          "etag": "W/\"c28e0c22-5bae-5f04-b974-ed557c7c9e73\"",
+          "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created/defaultSecurityRules/DenyAllOutBound",
+          "name": "DenyAllOutBound",
+          "properties": {
+            "access": "Deny",
+            "description": "Deny all outbound traffic",
+            "destinationAddressPrefix": "*",
+            "destinationAddressPrefixes": [],
+            "destinationPortRange": "*",
+            "destinationPortRanges": [],
+            "direction": "Outbound",
+            "priority": 65500,
+            "protocol": "*",
+            "provisioningState": "Updating",
+            "sourceAddressPrefix": "*",
+            "sourceAddressPrefixes": [],
+            "sourcePortRange": "*",
+            "sourcePortRanges": []
+          },
+          "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+        }
+      ],
+      "provisioningState": "Updating",
+      "resourceGuid": "b82b38b7-e876-50cf-8d5c-8cd6eec0941d",
+      "securityRules": [
+        {
+          "etag": "W/\"c28e0c22-5bae-5f04-b974-ed557c7c9e73\"",
+          "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created/securityRules/block-example-range",
+          "name": "block-example-range",
+          "properties": {
+            "access": "Deny",
+            "description": "Example rule",
+            "destinationAddressPrefix": "*",
+            "destinationAddressPrefixes": [],
+            "destinationPortRange": "445",
+            "destinationPortRanges": [],
+            "direction": "Inbound",
+            "priority": 300,
+            "protocol": "Tcp",
+            "provisioningState": "Updating",
+            "sourceAddressPrefix": "203.0.113.0/24",
+            "sourceAddressPrefixes": [],
+            "sourcePortRange": "*",
+            "sourcePortRanges": []
+          },
+          "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+        }
+      ]
+    },
+    "tags": null,
+    "type": "Microsoft.Network/networkSecurityGroups"
+  },
+  "source": "live",
+  "variant": "delete-rules"
+}

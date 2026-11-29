@@ -1,0 +1,27 @@
+{
+  "arm": [
+    {
+      "body": {
+        "correlation_id": "dd63a4d1-88d8-5d6f-baac-f6814aaf5e55",
+        "error": "invalid_client",
+        "error_codes": [
+          7000215
+        ],
+        "error_description": "AADSTS7000215: Invalid client secret provided. Ensure the secret being sent in the request is the client secret value, not the client secret ID, for a secret added to app '1a78c153-d085-56e3-b1ce-2846d019b430'. Trace ID: 7a62d584-cc0f-5d6b-964a-62e24bbcd2aa Correlation ID: dd63a4d1-88d8-5d6f-baac-f6814aaf5e55 Timestamp: 2026-11-29 16:10:51Z",
+        "error_uri": "https://login.microsoftonline.com/error?code=7000215",
+        "timestamp": "2026-11-29 16:10:51Z",
+        "trace_id": "7a62d584-cc0f-5d6b-964a-62e24bbcd2aa"
+      },
+      "method": "POST",
+      "path": "/{tenant}/oauth2/v2.0/token",
+      "query": {},
+      "status": 401,
+      "token": true
+    }
+  ],
+  "error": "Azure sign-in failed (HTTP 401): invalid_client: AADSTS7000215: Invalid client secret provided. Ensure the secret being sent in the request is the client secret value, not the client secret ID, for a secret added to app '1a78c153-d085-56e3-b1ce-2846d019b430'. Trace ID: 7a62d584-cc0f-5d6b-964a-62e24bbcd2aa Correlation ID: dd63a4d1-88d8-5d6f-baac-f6814aaf5e55 Timestamp: 2026-11-29 16:10:51Z",
+  "input": {},
+  "operation": "list_of_subscriptions",
+  "source": "live",
+  "status": 401
+}

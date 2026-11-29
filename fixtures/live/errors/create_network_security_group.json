@@ -1,0 +1,40 @@
+{
+  "arm": [
+    {
+      "body": {
+        "access_token": "redacted",
+        "expires_in": 3599,
+        "token_type": "Bearer"
+      },
+      "method": "POST",
+      "path": "/{tenant}/oauth2/v2.0/token",
+      "query": {},
+      "status": 200,
+      "token": true
+    },
+    {
+      "body": {
+        "error": {
+          "code": "InvalidResourceLocation",
+          "message": "The specified location 'nowhere-example' is invalid. A location must consist of characters, whitespace, digit, or following symbols '(,)'."
+        }
+      },
+      "method": "PUT",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created",
+      "query": {
+        "api-version": "2024-05-01"
+      },
+      "status": 400
+    }
+  ],
+  "error": "Azure returned HTTP 400 InvalidResourceLocation: The specified location 'nowhere-example' is invalid. A location must consist of characters, whitespace, digit, or following symbols '(,)'.",
+  "input": {
+    "location": "nowhere-example",
+    "nsg_name": "nsg-example-created",
+    "resource_group_name": "rg-example-lab",
+    "subscription_id": "00000000-0000-0000-0000-000000000000"
+  },
+  "operation": "create_network_security_group",
+  "source": "live",
+  "status": 400
+}

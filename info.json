@@ -1,0 +1,555 @@
+{
+  "name": "azure-network-security-group-v2",
+  "label": "Azure Network Security Group v2",
+  "version": "2.0.1",
+  "description": "Manage Azure Network Security Groups: list subscriptions, resource groups and locations; create, read, update (add or delete security rules), list and delete Network Security Groups; list rule names; and call any Azure Resource Manager endpoint with the connector's own token. Authenticates with a Microsoft Entra ID app registration (client credentials: tenant ID, client ID, client secret). Grant the app Network Contributor on the resource groups it manages. Major version 2: typed operations, client-credentials authentication only, subscription GUIDs instead of display names, and a generic Execute API Request operation.",
+  "publisher": "Fortinet",
+  "category": "Cloud Security",
+  "cs_compatible": true,
+  "cs_approved": false,
+  "icon_small_name": "small.png",
+  "icon_large_name": "large.png",
+  "configuration": {
+    "fields": [
+      {
+        "title": "Directory (tenant) ID",
+        "name": "tenant_id",
+        "type": "text",
+        "required": true,
+        "editable": true,
+        "visible": true,
+        "description": "Tenant ID of the Entra ID directory that holds the app registration."
+      },
+      {
+        "title": "Application (client) ID",
+        "name": "client_id",
+        "type": "text",
+        "required": true,
+        "editable": true,
+        "visible": true,
+        "description": "Client ID of the app registration. Grant it Network Contributor on the resource groups it manages."
+      },
+      {
+        "title": "Client Secret",
+        "name": "client_secret",
+        "type": "password",
+        "required": true,
+        "editable": true,
+        "visible": true,
+        "description": "A client secret of the app registration."
+      },
+      {
+        "title": "Management Endpoint",
+        "name": "resource",
+        "type": "text",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "description": "Azure Resource Manager endpoint. Leave the default for public Azure.",
+        "value": "https://management.azure.com"
+      },
+      {
+        "title": "Entra ID Authority",
+        "name": "authority_host",
+        "type": "text",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "description": "Entra ID login endpoint. Leave the default for public Azure.",
+        "value": "https://login.microsoftonline.com"
+      },
+      {
+        "title": "Verify SSL",
+        "name": "verify_ssl",
+        "type": "checkbox",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "description": "Verify the TLS certificate of the Azure endpoints.",
+        "value": true
+      },
+      {
+        "title": "Timeout (seconds)",
+        "name": "timeout",
+        "type": "text",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "description": "Per-request timeout in seconds.",
+        "value": "30"
+      }
+    ],
+    "title": "Configuration"
+  },
+  "operations": [
+    {
+      "operation": "health_check",
+      "title": "Health Check",
+      "description": "Acquire a token and list subscriptions to confirm the connector can reach Azure Resource Manager.",
+      "enabled": true,
+      "visible": false,
+      "category": "read",
+      "parameters": [],
+      "output_schema": []
+    },
+    {
+      "operation": "list_of_subscriptions",
+      "title": "List of Subscriptions",
+      "description": "List the subscriptions the app registration can see.",
+      "enabled": true,
+      "visible": true,
+      "category": "read",
+      "parameters": [],
+      "output_schema": []
+    },
+    {
+      "operation": "get_subscription_info",
+      "title": "Get Subscription Info",
+      "description": "Get the details of one subscription.",
+      "enabled": true,
+      "visible": true,
+      "category": "read",
+      "parameters": [
+        {
+          "title": "Subscription ID",
+          "name": "subscription_id",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "description": "Subscription GUID, for example from List of Subscriptions."
+        }
+      ],
+      "output_schema": []
+    },
+    {
+      "operation": "list_of_resource_groups",
+      "title": "List of Resource Groups",
+      "description": "List the resource groups in a subscription.",
+      "enabled": true,
+      "visible": true,
+      "category": "read",
+      "parameters": [
+        {
+          "title": "Subscription ID",
+          "name": "subscription_id",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "description": "Subscription GUID, for example from List of Subscriptions."
+        }
+      ],
+      "output_schema": []
+    },
+    {
+      "operation": "get_resource_group_info",
+      "title": "Get Resource Group Info",
+      "description": "Get one resource group.",
+      "enabled": true,
+      "visible": true,
+      "category": "read",
+      "parameters": [
+        {
+          "title": "Subscription ID",
+          "name": "subscription_id",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "description": "Subscription GUID, for example from List of Subscriptions."
+        },
+        {
+          "title": "Resource Group Name",
+          "name": "resource_group_name",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "description": "Name of the resource group that holds the Network Security Group."
+        }
+      ],
+      "output_schema": []
+    },
+    {
+      "operation": "list_of_locations",
+      "title": "List of Locations",
+      "description": "List the Azure regions available to a subscription.",
+      "enabled": true,
+      "visible": true,
+      "category": "read",
+      "parameters": [
+        {
+          "title": "Subscription ID",
+          "name": "subscription_id",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "description": "Subscription GUID, for example from List of Subscriptions."
+        }
+      ],
+      "output_schema": []
+    },
+    {
+      "operation": "create_network_security_group",
+      "title": "Create Network Security Group",
+      "description": "Create a Network Security Group with optional security rules.",
+      "enabled": true,
+      "visible": true,
+      "category": "create",
+      "parameters": [
+        {
+          "title": "Subscription ID",
+          "name": "subscription_id",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "description": "Subscription GUID, for example from List of Subscriptions."
+        },
+        {
+          "title": "Resource Group Name",
+          "name": "resource_group_name",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "description": "Name of the resource group that holds the Network Security Group."
+        },
+        {
+          "title": "Network Security Group Name",
+          "name": "nsg_name",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "description": "Name of the Network Security Group."
+        },
+        {
+          "title": "Location",
+          "name": "location",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "description": "Azure region, for example eastus."
+        },
+        {
+          "title": "Security Rules",
+          "name": "security_rules",
+          "type": "object",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "description": "JSON array of security rules: name, priority (100-4096), direction (Inbound or Outbound), access (Allow or Deny), protocol (Tcp, Udp, Icmp, Esp, Ah or *), source_address_prefix, destination_address_prefix, source_port_range, destination_port_range (each a value or a JSON list)."
+        },
+        {
+          "title": "Tags",
+          "name": "tags",
+          "type": "object",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "description": "Optional JSON object of tags."
+        }
+      ],
+      "output_schema": []
+    },
+    {
+      "operation": "update_network_security_group",
+      "title": "Update Network Security Group",
+      "description": "Add security rules to a Network Security Group, or delete rules by name. Adding refuses a rule whose name or priority is taken.",
+      "enabled": true,
+      "visible": true,
+      "category": "update",
+      "parameters": [
+        {
+          "title": "Subscription ID",
+          "name": "subscription_id",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "description": "Subscription GUID, for example from List of Subscriptions."
+        },
+        {
+          "title": "Resource Group Name",
+          "name": "resource_group_name",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "description": "Name of the resource group that holds the Network Security Group."
+        },
+        {
+          "title": "Network Security Group Name",
+          "name": "nsg_name",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "description": "Name of the Network Security Group."
+        },
+        {
+          "title": "Operation",
+          "name": "operation_to_perform_on_network_security_group",
+          "type": "select",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "description": "Add Rules or Delete Rules.",
+          "options": [
+            "Add Rules",
+            "Delete Rules"
+          ]
+        },
+        {
+          "title": "Security Rules",
+          "name": "security_rules",
+          "type": "object",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "description": "JSON array of security rules: name, priority (100-4096), direction (Inbound or Outbound), access (Allow or Deny), protocol (Tcp, Udp, Icmp, Esp, Ah or *), source_address_prefix, destination_address_prefix, source_port_range, destination_port_range (each a value or a JSON list)."
+        },
+        {
+          "title": "Rules to Delete",
+          "name": "rules_to_delete",
+          "type": "object",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "description": "JSON array of rule names to delete (Delete Rules)."
+        }
+      ],
+      "output_schema": []
+    },
+    {
+      "operation": "delete_network_security_group",
+      "title": "Delete Network Security Group",
+      "description": "Delete a Network Security Group.",
+      "enabled": true,
+      "visible": true,
+      "category": "delete",
+      "parameters": [
+        {
+          "title": "Subscription ID",
+          "name": "subscription_id",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "description": "Subscription GUID, for example from List of Subscriptions."
+        },
+        {
+          "title": "Resource Group Name",
+          "name": "resource_group_name",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "description": "Name of the resource group that holds the Network Security Group."
+        },
+        {
+          "title": "Network Security Group Name",
+          "name": "nsg_name",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "description": "Name of the Network Security Group."
+        }
+      ],
+      "output_schema": []
+    },
+    {
+      "operation": "list_of_network_security_groups",
+      "title": "List of Network Security Groups",
+      "description": "List the Network Security Groups in a resource group, or in the whole subscription when the resource group is empty.",
+      "enabled": true,
+      "visible": true,
+      "category": "read",
+      "parameters": [
+        {
+          "title": "Subscription ID",
+          "name": "subscription_id",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "description": "Subscription GUID, for example from List of Subscriptions."
+        },
+        {
+          "title": "Resource Group Name",
+          "name": "resource_group_name",
+          "type": "text",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "description": "Empty lists the whole subscription."
+        }
+      ],
+      "output_schema": []
+    },
+    {
+      "operation": "list_of_network_security_groups_only_names",
+      "title": "List of Network Security Group Names",
+      "description": "List only the names of the Network Security Groups in a resource group, or in the subscription when it is empty.",
+      "enabled": true,
+      "visible": true,
+      "category": "read",
+      "parameters": [
+        {
+          "title": "Subscription ID",
+          "name": "subscription_id",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "description": "Subscription GUID, for example from List of Subscriptions."
+        },
+        {
+          "title": "Resource Group Name",
+          "name": "resource_group_name",
+          "type": "text",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "description": "Empty lists the whole subscription."
+        }
+      ],
+      "output_schema": []
+    },
+    {
+      "operation": "get_network_security_group_info",
+      "title": "Get Network Security Group Info",
+      "description": "Get one Network Security Group with its rules.",
+      "enabled": true,
+      "visible": true,
+      "category": "read",
+      "parameters": [
+        {
+          "title": "Subscription ID",
+          "name": "subscription_id",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "description": "Subscription GUID, for example from List of Subscriptions."
+        },
+        {
+          "title": "Resource Group Name",
+          "name": "resource_group_name",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "description": "Name of the resource group that holds the Network Security Group."
+        },
+        {
+          "title": "Network Security Group Name",
+          "name": "nsg_name",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "description": "Name of the Network Security Group."
+        }
+      ],
+      "output_schema": []
+    },
+    {
+      "operation": "list_of_rule_names_in_a_nsg",
+      "title": "List of Rule Names in a Network Security Group",
+      "description": "List the security rule names of one Network Security Group.",
+      "enabled": true,
+      "visible": true,
+      "category": "read",
+      "parameters": [
+        {
+          "title": "Subscription ID",
+          "name": "subscription_id",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "description": "Subscription GUID, for example from List of Subscriptions."
+        },
+        {
+          "title": "Resource Group Name",
+          "name": "resource_group_name",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "description": "Name of the resource group that holds the Network Security Group."
+        },
+        {
+          "title": "Network Security Group Name",
+          "name": "nsg_name",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "description": "Name of the Network Security Group."
+        }
+      ],
+      "output_schema": []
+    },
+    {
+      "operation": "execute_api_request",
+      "title": "Execute API Request",
+      "description": "Call any management endpoint with the connector's own token, so new Azure Resource Manager capabilities are usable without a connector update.",
+      "enabled": true,
+      "visible": true,
+      "category": "generic",
+      "parameters": [
+        {
+          "title": "Endpoint",
+          "name": "endpoint",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "description": "Path on the management endpoint with its api-version, for example /subscriptions/<id>/resourceGroups?api-version=2021-04-01."
+        },
+        {
+          "title": "Method",
+          "name": "method",
+          "type": "select",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "description": "HTTP method.",
+          "options": [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE"
+          ]
+        },
+        {
+          "title": "Query Parameters",
+          "name": "query_params",
+          "type": "object",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "description": "Optional JSON object of extra query parameters."
+        },
+        {
+          "title": "Request Body",
+          "name": "request_body",
+          "type": "object",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "description": "Optional JSON request body."
+        }
+      ],
+      "output_schema": []
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "arm": [
+    {
+      "body": {
+        "access_token": "redacted",
+        "expires_in": 3599,
+        "token_type": "Bearer"
+      },
+      "method": "POST",
+      "path": "/{tenant}/oauth2/v2.0/token",
+      "query": {},
+      "status": 200,
+      "token": true
+    },
+    {
+      "body": {
+        "authorizationSource": "Bypassed",
+        "displayName": "Example subscription",
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000",
+        "managedByTenants": [],
+        "promotions": [
+          {
+            "category": "freetier",
+            "endDateTime": "2027-12-24T18:08:34.9463174Z"
+          }
+        ],
+        "state": "Enabled",
+        "subscriptionId": "00000000-0000-0000-0000-000000000000",
+        "subscriptionPolicies": {
+          "locationPlacementId": "Public_2014-09-01",
+          "quotaId": "FreeTrial_2014-09-01",
+          "spendingLimit": "On"
+        },
+        "tenantId": "00000000-0000-0000-0000-000000000000"
+      },
+      "method": "GET",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000000",
+      "query": {
+        "api-version": "2022-12-01"
+      },
+      "status": 200
+    }
+  ],
+  "input": {
+    "subscription_id": "00000000-0000-0000-0000-000000000000"
+  },
+  "operation": "get_subscription_info",
+  "output": {
+    "displayName": "Example subscription",
+    "state": "Enabled",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "tenantId": "00000000-0000-0000-0000-000000000000"
+  },
+  "source": "live",
+  "variant": null
+}

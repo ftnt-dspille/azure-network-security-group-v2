@@ -1,0 +1,54 @@
+{
+  "arm": [
+    {
+      "body": {
+        "access_token": "redacted",
+        "expires_in": 3599,
+        "token_type": "Bearer"
+      },
+      "method": "POST",
+      "path": "/{tenant}/oauth2/v2.0/token",
+      "query": {},
+      "status": 200,
+      "token": true
+    },
+    {
+      "body": {
+        "value": [
+          {
+            "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab",
+            "location": "eastus",
+            "name": "rg-example-lab",
+            "properties": {
+              "provisioningState": "Succeeded"
+            },
+            "type": "Microsoft.Resources/resourceGroups"
+          }
+        ]
+      },
+      "method": "GET",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups",
+      "query": {
+        "api-version": "2021-04-01"
+      },
+      "status": 200
+    }
+  ],
+  "input": {
+    "subscription_id": "00000000-0000-0000-0000-000000000000"
+  },
+  "operation": "list_of_resource_groups",
+  "output": {
+    "count": 1,
+    "resource_groups": [
+      {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab",
+        "location": "eastus",
+        "name": "rg-example-lab",
+        "tags": null
+      }
+    ]
+  },
+  "source": "live",
+  "variant": null
+}

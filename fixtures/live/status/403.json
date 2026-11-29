@@ -1,0 +1,34 @@
+{
+  "arm": [
+    {
+      "body": {
+        "access_token": "redacted",
+        "expires_in": 3599,
+        "token_type": "Bearer"
+      },
+      "method": "POST",
+      "path": "/{tenant}/oauth2/v2.0/token",
+      "query": {},
+      "status": 200,
+      "token": true
+    },
+    {
+      "body": {
+        "error": {
+          "code": "AuthorizationFailed",
+          "message": "The client '1a78c153-d085-56e3-b1ce-2846d019b430' with object id '0ffaae2b-32ce-55be-b636-16d3c7f94331' does not have authorization to perform action 'Microsoft.Resources/subscriptions/resourceGroups/read' over scope '/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-does-not-exist-example' or the scope is invalid. If access was recently granted, please refresh your credentials."
+        }
+      },
+      "method": "GET",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-does-not-exist-example",
+      "query": {
+        "api-version": "2021-04-01"
+      },
+      "status": 403
+    }
+  ],
+  "error": "Azure returned HTTP 403 AuthorizationFailed: The client '1a78c153-d085-56e3-b1ce-2846d019b430' with object id '0ffaae2b-32ce-55be-b636-16d3c7f94331' does not have authorization to perform action 'Microsoft.Resources/subscriptions/resourceGroups/read' over scope '/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-does-not-exist-example' or the scope is invalid. If access was recently granted, please refresh your credentials.",
+  "operation": "get_resource_group_info",
+  "source": "live",
+  "status": 403
+}

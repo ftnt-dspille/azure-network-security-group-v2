@@ -1,0 +1,480 @@
+# Use-case playbooks for the azure-network-security-group-v2 connector (v2.0.0).
+#
+#   1. NSG Inventory Check          list NSG names in a resource group; reads the NSG when it exists
+#   2. NSG Block Source IP          adds a deny rule for one source address at a free priority (default 200)
+#                                   allow rules; a second run finds the rule and changes nothing
+#   3. NSG Roll Back IP Block       removes the deny rule the block playbook added
+#   4. NSG Provision and Retire     creates a test NSG, reads it back, deletes it
+#
+# Every connector step carries a mock_result shaped like the live captures in fixtures/live/, so
+# `fsrpb run-playbook <name> --mock` and the offline simulator run end to end without Azure. Live runs
+# ignore mock_result and call Azure.
+#
+# Live runs need the connector configured with an Entra ID app registration that holds Network
+# Contributor on the resource group the playbooks touch (see README.md).
+
+collection: Azure Network Security Group v2 - use cases
+description: >-
+  Use-case playbooks for the "Azure Network Security Group v2" connector: inventory, block a source
+  address with a deny rule, roll the block back, and a provision-and-retire test. Clone these into your
+  own collection before editing; the sample collection is replaced on connector upgrade.
+visible: true
+tags:
+  - azure-network-security-group-v2
+  - Microsoft
+  - azure
+
+playbooks:
+
+  - name: NSG Inventory Check
+    description: >-
+      Lists the Network Security Group names in a resource group and, when the named NSG is there, reads it.
+      Outcome found when the NSG exists, missing when it does not.
+
+      Inputs: subscription_id, resource_group_name, nsg_name.
+      Outputs: outcome, nsg_count, rule_count.
+    is_active: true
+    debug: true
+    parameters: [subscription_id, resource_group_name, nsg_name]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: Run NSG Inventory Check
+        inputVariables:
+          - {name: subscription_id, type: string, label: Subscription ID}
+          - {name: resource_group_name, type: string, label: Resource Group Name}
+          - {name: nsg_name, type: string, label: Network Security Group Name}
+        next: Resolve Inputs
+
+      - name: Resolve Inputs
+        type: set_variable
+        next: List NSG Names
+        vars:
+          subscription_id: "{{ vars.input.params.subscription_id }}"
+          resource_group_name: "{{ vars.input.params.resource_group_name }}"
+          nsg_name: "{{ vars.input.params.nsg_name }}"
+
+      - name: List NSG Names
+        type: connector
+        next: NSG Listed
+        connector: azure-network-security-group-v2
+        operation: list_of_network_security_groups_only_names
+        config: ''
+        params:
+          subscription_id: "{{ vars.subscription_id }}"
+          resource_group_name: "{{ vars.resource_group_name }}"
+        mock_result:
+          data:
+            names: [nsg-example]
+            count: 1
+          status: success
+          message: ''
+          operation: list_of_network_security_groups_only_names
+
+      - name: NSG Listed
+        type: decision
+        conditions:
+          - display: NSG is in the resource group
+            when: "{{ vars.nsg_name in vars.steps.List_NSG_Names.data.names }}"
+            next: Get NSG
+        default: Mark Missing
+
+      - name: Get NSG
+        type: connector
+        next: Mark Found
+        connector: azure-network-security-group-v2
+        operation: get_network_security_group_info
+        config: ''
+        params:
+          subscription_id: "{{ vars.subscription_id }}"
+          resource_group_name: "{{ vars.resource_group_name }}"
+          nsg_name: "{{ vars.nsg_name }}"
+        mock_result:
+          data:
+            id: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example
+            name: nsg-example
+            type: Microsoft.Network/networkSecurityGroups
+            location: eastus
+            properties:
+              securityRules: [{name: allow-https-inbound}]
+          status: success
+          message: ''
+          operation: get_network_security_group_info
+
+      - name: Mark Found
+        type: set_variable
+        next: End Inventory
+        vars:
+          outcome: found
+          nsg_count: "{{ vars.steps.List_NSG_Names.data.count }}"
+          rule_count: "{{ vars.steps.Get_NSG.data.properties.securityRules | length }}"
+
+      - name: Mark Missing
+        type: set_variable
+        next: End Inventory
+        vars:
+          outcome: missing
+          nsg_count: "{{ vars.steps.List_NSG_Names.data.count }}"
+          rule_count: 0
+
+      - name: End Inventory
+        type: end
+
+  - name: NSG Block Source IP
+    description: >-
+      Adds a deny rule for one source address to a Network Security Group. The rule takes its name from the
+      address (block-<address with dots and slashes as dashes>) at a priority the NSG does not use yet
+      (default 200; Azure accepts 100 to 4096 and refuses a priority already taken). A deny rule only
+      takes effect for traffic that no lower-numbered allow rule matches, so an allow rule at a lower
+      number still wins. A second run finds the rule already present and changes nothing. Outcome blocked
+      when the rule was added, already_blocked when it was there already.
+
+      Inputs: subscription_id, resource_group_name, nsg_name, ip_address (IPv4 address or CIDR), priority
+      (100 to 4096, default 200).
+      Outputs: outcome, rule_name, priority.
+    is_active: true
+    debug: true
+    parameters: [subscription_id, resource_group_name, nsg_name, ip_address, priority]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: Run NSG Block Source IP
+        inputVariables:
+          - {name: subscription_id, type: string, label: Subscription ID}
+          - {name: resource_group_name, type: string, label: Resource Group Name}
+          - {name: nsg_name, type: string, label: Network Security Group Name}
+          - {name: ip_address, type: string, label: Source IP Address or CIDR}
+          - {name: priority, type: string, label: Rule Priority (default 200)}
+        next: Resolve Inputs
+
+      - name: Resolve Inputs
+        type: set_variable
+        next: List Rule Names
+        vars:
+          subscription_id: "{{ vars.input.params.subscription_id }}"
+          resource_group_name: "{{ vars.input.params.resource_group_name }}"
+          nsg_name: "{{ vars.input.params.nsg_name }}"
+          ip_address: "{{ vars.input.params.ip_address }}"
+          priority: "{{ vars.input.params.priority | default(200, true) | int }}"
+          rule_name: "{{ 'block-' ~ (vars.input.params.ip_address | replace('.', '-') | replace('/', '-')) }}"
+
+      - name: List Rule Names
+        type: connector
+        next: Already Blocked
+        connector: azure-network-security-group-v2
+        operation: list_of_rule_names_in_a_nsg
+        config: ''
+        params:
+          subscription_id: "{{ vars.subscription_id }}"
+          resource_group_name: "{{ vars.resource_group_name }}"
+          nsg_name: "{{ vars.nsg_name }}"
+        mock_result:
+          data:
+            rule_names: [allow-https-inbound, allow-ssh-mgmt, deny-telnet]
+            count: 3
+          status: success
+          message: ''
+          operation: list_of_rule_names_in_a_nsg
+
+      - name: Already Blocked
+        type: decision
+        conditions:
+          - display: Block rule is already in the NSG
+            when: "{{ vars.rule_name in vars.steps.List_Rule_Names.data.rule_names }}"
+            next: Mark Already Blocked
+        default: Add Deny Rule
+
+      - name: Add Deny Rule
+        type: connector
+        next: Mark Blocked
+        connector: azure-network-security-group-v2
+        operation: update_network_security_group
+        config: ''
+        params:
+          subscription_id: "{{ vars.subscription_id }}"
+          resource_group_name: "{{ vars.resource_group_name }}"
+          nsg_name: "{{ vars.nsg_name }}"
+          operation_to_perform_on_network_security_group: Add Rules
+          security_rules:
+            - name: "{{ vars.rule_name }}"
+              priority: "{{ vars.priority }}"
+              direction: Inbound
+              access: Deny
+              protocol: "*"
+              source_address_prefix: "{{ vars.ip_address }}"
+              destination_address_prefix: "*"
+              source_port_range: "*"
+              destination_port_range: "*"
+              description: Blocked by FortiSOAR playbook
+        mock_result:
+          data:
+            name: nsg-example
+            type: Microsoft.Network/networkSecurityGroups
+            location: eastus
+            properties:
+              securityRules: [{name: block-203-0-113-10}]
+          status: success
+          message: ''
+          operation: update_network_security_group
+
+      - name: Mark Blocked
+        type: set_variable
+        next: End Block
+        vars:
+          outcome: blocked
+          rule_name: "{{ vars.rule_name }}"
+          priority: "{{ vars.priority }}"
+
+      - name: Mark Already Blocked
+        type: set_variable
+        next: End Block
+        vars:
+          outcome: already_blocked
+          rule_name: "{{ vars.rule_name }}"
+          priority: "{{ vars.priority }}"
+
+      - name: End Block
+        type: end
+
+  - name: NSG Roll Back IP Block
+    description: >-
+      Removes the deny rule that NSG Block Source IP added for one source address. Outcome rolled_back when
+      the rule was removed; not_blocked when no such rule is in the NSG.
+
+      Inputs: subscription_id, resource_group_name, nsg_name, ip_address (the same address the block used).
+      Outputs: outcome, rule_name.
+    is_active: true
+    debug: true
+    parameters: [subscription_id, resource_group_name, nsg_name, ip_address]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: Run NSG Roll Back IP Block
+        inputVariables:
+          - {name: subscription_id, type: string, label: Subscription ID}
+          - {name: resource_group_name, type: string, label: Resource Group Name}
+          - {name: nsg_name, type: string, label: Network Security Group Name}
+          - {name: ip_address, type: string, label: Source IP Address or CIDR}
+        next: Resolve Inputs
+
+      - name: Resolve Inputs
+        type: set_variable
+        next: List Rule Names
+        vars:
+          subscription_id: "{{ vars.input.params.subscription_id }}"
+          resource_group_name: "{{ vars.input.params.resource_group_name }}"
+          nsg_name: "{{ vars.input.params.nsg_name }}"
+          rule_name: "{{ 'block-' ~ (vars.input.params.ip_address | replace('.', '-') | replace('/', '-')) }}"
+
+      - name: List Rule Names
+        type: connector
+        next: Block Present
+        connector: azure-network-security-group-v2
+        operation: list_of_rule_names_in_a_nsg
+        config: ''
+        params:
+          subscription_id: "{{ vars.subscription_id }}"
+          resource_group_name: "{{ vars.resource_group_name }}"
+          nsg_name: "{{ vars.nsg_name }}"
+        mock_result:
+          data:
+            rule_names: [allow-https-inbound, allow-ssh-mgmt, deny-telnet, block-203-0-113-10]
+            count: 4
+          status: success
+          message: ''
+          operation: list_of_rule_names_in_a_nsg
+
+      - name: Block Present
+        type: decision
+        conditions:
+          - display: Block rule is in the NSG
+            when: "{{ vars.rule_name in vars.steps.List_Rule_Names.data.rule_names }}"
+            next: Remove Block Rule
+        default: Mark Not Blocked
+
+      - name: Remove Block Rule
+        type: connector
+        next: Mark Rolled Back
+        connector: azure-network-security-group-v2
+        operation: update_network_security_group
+        config: ''
+        params:
+          subscription_id: "{{ vars.subscription_id }}"
+          resource_group_name: "{{ vars.resource_group_name }}"
+          nsg_name: "{{ vars.nsg_name }}"
+          operation_to_perform_on_network_security_group: Delete Rules
+          rules_to_delete: ["{{ vars.rule_name }}"]
+        mock_result:
+          data:
+            name: nsg-example
+            type: Microsoft.Network/networkSecurityGroups
+            location: eastus
+            properties:
+              securityRules: [{name: allow-https-inbound}]
+          status: success
+          message: ''
+          operation: update_network_security_group
+
+      - name: Mark Rolled Back
+        type: set_variable
+        next: End Roll Back
+        vars:
+          outcome: rolled_back
+          rule_name: "{{ vars.rule_name }}"
+
+      - name: Mark Not Blocked
+        type: set_variable
+        next: End Roll Back
+        vars:
+          outcome: not_blocked
+          rule_name: "{{ vars.rule_name }}"
+
+      - name: End Roll Back
+        type: end
+
+  - name: NSG Provision and Retire
+    description: >-
+      Creates a test Network Security Group, reads it back, and deletes it. Outcome retired when the NSG was
+      created, read and deleted; already_present (and nothing created or deleted) when the name is taken.
+
+      Inputs: subscription_id, resource_group_name, nsg_name (must not exist), location.
+      Outputs: outcome, nsg_name.
+    is_active: true
+    debug: true
+    parameters: [subscription_id, resource_group_name, nsg_name, location]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: Run NSG Provision and Retire
+        inputVariables:
+          - {name: subscription_id, type: string, label: Subscription ID}
+          - {name: resource_group_name, type: string, label: Resource Group Name}
+          - {name: nsg_name, type: string, label: Test NSG Name}
+          - {name: location, type: string, label: Location}
+        next: Resolve Inputs
+
+      - name: Resolve Inputs
+        type: set_variable
+        next: List NSG Names
+        vars:
+          subscription_id: "{{ vars.input.params.subscription_id }}"
+          resource_group_name: "{{ vars.input.params.resource_group_name }}"
+          nsg_name: "{{ vars.input.params.nsg_name }}"
+          location: "{{ vars.input.params.location }}"
+
+      - name: List NSG Names
+        type: connector
+        next: Name Taken
+        connector: azure-network-security-group-v2
+        operation: list_of_network_security_groups_only_names
+        config: ''
+        params:
+          subscription_id: "{{ vars.subscription_id }}"
+          resource_group_name: "{{ vars.resource_group_name }}"
+        mock_result:
+          data:
+            names: [nsg-example]
+            count: 1
+          status: success
+          message: ''
+          operation: list_of_network_security_groups_only_names
+
+      - name: Name Taken
+        type: decision
+        conditions:
+          - display: An NSG with this name already exists
+            when: "{{ vars.nsg_name in vars.steps.List_NSG_Names.data.names }}"
+            next: Mark Already Present
+        default: Create Test NSG
+
+      - name: Create Test NSG
+        type: connector
+        next: Read Test NSG
+        connector: azure-network-security-group-v2
+        operation: create_network_security_group
+        config: ''
+        params:
+          subscription_id: "{{ vars.subscription_id }}"
+          resource_group_name: "{{ vars.resource_group_name }}"
+          nsg_name: "{{ vars.nsg_name }}"
+          location: "{{ vars.location }}"
+          security_rules: []
+        mock_result:
+          data:
+            id: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created
+            name: nsg-example-created
+            type: Microsoft.Network/networkSecurityGroups
+            location: eastus
+            properties: {}
+          status: success
+          message: ''
+          operation: create_network_security_group
+
+      - name: Read Test NSG
+        type: connector
+        next: Delete Test NSG
+        connector: azure-network-security-group-v2
+        operation: get_network_security_group_info
+        config: ''
+        params:
+          subscription_id: "{{ vars.subscription_id }}"
+          resource_group_name: "{{ vars.resource_group_name }}"
+          nsg_name: "{{ vars.nsg_name }}"
+        mock_result:
+          data:
+            id: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created
+            name: nsg-example-created
+            type: Microsoft.Network/networkSecurityGroups
+            location: eastus
+            properties: {}
+          status: success
+          message: ''
+          operation: get_network_security_group_info
+
+      - name: Delete Test NSG
+        type: connector
+        next: Mark Retired
+        connector: azure-network-security-group-v2
+        operation: delete_network_security_group
+        config: ''
+        params:
+          subscription_id: "{{ vars.subscription_id }}"
+          resource_group_name: "{{ vars.resource_group_name }}"
+          nsg_name: "{{ vars.nsg_name }}"
+        mock_result:
+          data:
+            deleted: true
+            nsg_name: nsg-example-created
+            result: nsg-example-created deleted
+          status: success
+          message: ''
+          operation: delete_network_security_group
+
+      - name: Mark Retired
+        type: set_variable
+        next: End Provision
+        vars:
+          outcome: retired
+          nsg_name: "{{ vars.nsg_name }}"
+
+      - name: Mark Already Present
+        type: set_variable
+        next: End Provision
+        vars:
+          outcome: already_present
+          nsg_name: "{{ vars.nsg_name }}"
+
+      - name: End Provision
+        type: end
