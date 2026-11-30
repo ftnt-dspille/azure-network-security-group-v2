@@ -1,5 +1,9 @@
 # Release notes
 
+## 2.0.2
+
+- Fix: the token cache is keyed by the client secret as well as the tenant and client ID (as a SHA-256 digest; the secret is never stored). A configuration with a wrong secret used to reuse another configuration's still-valid token and succeed.
+
 ## 2.0.1
 
 Next major version of the stock Azure Network Security Group connector (1.2.0), installed alongside it.

@@ -1,7 +1,7 @@
 {
   "name": "azure-network-security-group-v2",
   "label": "Azure Network Security Group v2",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Manage Azure Network Security Groups: list subscriptions, resource groups and locations; create, read, update (add or delete security rules), list and delete Network Security Groups; list rule names; and call any Azure Resource Manager endpoint with the connector's own token. Authenticates with a Microsoft Entra ID app registration (client credentials: tenant ID, client ID, client secret). Grant the app Network Contributor on the resource groups it manages. Major version 2: typed operations, client-credentials authentication only, subscription GUIDs instead of display names, and a generic Execute API Request operation.",
   "publisher": "Fortinet",
   "category": "Cloud Security",

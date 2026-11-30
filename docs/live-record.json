@@ -1,95 +1,95 @@
 {
   "connector": "azure-network-security-group-v2",
-  "version": "2.0.1",
-  "ops_total": 23,
+  "version": "2.0.2",
+  "ops_total": 25,
   "ops": [
     {
       "op": "health_check",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:1"
     },
     {
       "op": "list_of_subscriptions",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:2"
     },
     {
       "op": "get_subscription_info",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:3"
     },
     {
       "op": "list_of_locations",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:4"
     },
     {
       "op": "list_of_resource_groups",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:5"
     },
     {
       "op": "get_resource_group_info",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:6"
     },
     {
       "op": "list_of_network_security_groups",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:7"
     },
     {
       "op": "list_of_network_security_groups_only_names",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:8"
     },
     {
       "op": "get_network_security_group_info",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:9"
     },
     {
       "op": "list_of_rule_names_in_a_nsg",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:10"
     },
     {
       "op": "create_network_security_group",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "status": "ok",
       "note": "test NSG created with one rule",
       "ref": "op:11"
     },
     {
       "op": "update_network_security_group",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:12"
     },
     {
       "op": "update_network_security_group",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:13",
@@ -97,87 +97,119 @@
     },
     {
       "op": "execute_api_request",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "status": "ok",
       "note": "the resource group through the generic pass-through",
       "ref": "op:14"
     },
     {
       "op": "delete_network_security_group",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "status": "ok",
       "note": "test NSG deleted (Azure deletes asynchronously)",
       "ref": "op:15"
     },
     {
       "op": "get_subscription_info",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "status": "expected-error",
-      "note": "404: a well-formed subscription the app cannot see",
+      "note": "404: a well-formed subscription the app cannot see (FortiSOAR reports the wrapper as HTTP 400)",
       "ref": "op:16",
-      "id": "get_subscription_info_unknown"
+      "id": "get_subscription_info_unknown",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Azure returned HTTP 404 SubscriptionNotFound: The subscription '<name>' could not be found. Connector :: <token>.0.2"
     },
     {
       "op": "get_resource_group_info",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "status": "expected-error",
       "note": "403: the app holds no read scope on a resource group that does not exist",
       "ref": "op:17",
-      "id": "get_resource_group_info_missing"
+      "id": "get_resource_group_info_missing",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Azure returned HTTP 403 AuthorizationFailed: The client '<uuid>' with object id '<uuid>' does not have authorization to perform action '<host>/<token>' over scope '/subscriptions/<uuid>/<tok..."
     },
     {
       "op": "get_network_security_group_info",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "status": "expected-error",
       "note": null,
       "ref": "op:18",
-      "id": "get_network_security_group_info_missing"
+      "id": "get_network_security_group_info_missing",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Azure returned HTTP 404 ResourceNotFound: The Resource '<host>/<token>' under resource group '<name>' was not found. For more details please go to <url> Connector :: <token>.0.2"
     },
     {
       "op": "list_of_rule_names_in_a_nsg",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "status": "expected-error",
       "note": null,
       "ref": "op:19",
-      "id": "list_of_rule_names_in_a_nsg_missing"
+      "id": "list_of_rule_names_in_a_nsg_missing",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Azure returned HTTP 404 ResourceNotFound: The Resource '<host>/<token>' under resource group '<name>' was not found. For more details please go to <url> Connector :: <token>.0.2"
     },
     {
       "op": "update_network_security_group",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "status": "expected-error",
       "note": null,
       "ref": "op:20",
-      "id": "update_network_security_group_missing"
+      "id": "update_network_security_group_missing",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Azure returned HTTP 404 ResourceNotFound: The Resource '<host>/<token>' under resource group '<name>' was not found. For more details please go to <url> Connector :: <token>.0.2"
     },
     {
       "op": "delete_network_security_group",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "status": "expected-error",
       "note": null,
       "ref": "op:21",
-      "id": "delete_network_security_group_unknown_subscription"
+      "id": "delete_network_security_group_unknown_subscription",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Azure returned HTTP 404 SubscriptionNotFound: The subscription '<name>' could not be found. Connector :: <token>.0.2"
+    },
+    {
+      "op": "list_of_subscriptions",
+      "version": "2.0.2",
+      "status": "expected-error",
+      "note": "wrong client secret: Entra refuses it (AADSTS7000215); FortiSOAR reports the wrapper as HTTP 400",
+      "ref": "op:22",
+      "id": "list_of_subscriptions_bad_secret",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Azure sign-in failed (HTTP 401): invalid_client: AADSTS7000215: Invalid client secret provided. Ensure the secret being sent in the request is the client secret value, not the client secret..."
     },
     {
       "op": "create_network_security_group",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "status": "ok",
       "note": null,
-      "ref": "op:22",
+      "ref": "op:23",
       "id": "provision_present_create"
     },
     {
       "op": "delete_network_security_group",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "status": "ok",
       "note": null,
-      "ref": "op:23",
+      "ref": "op:24",
       "id": "provision_retired_clear"
+    },
+    {
+      "op": "delete_network_security_group",
+      "version": "2.0.2",
+      "status": "expected-error",
+      "note": "always runs: NotFound once the test NSG is deleted above; an NSG left by a failed op is deleted here (then the run reports it)",
+      "ref": "op:25",
+      "id": "delete_test_nsg",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Azure returned HTTP 404 ResourceNotFound: The Resource '<host>/<token>' under resource group '<name>' was not found. For more details please go to <url> Connector :: <token>.0.2"
     }
   ],
   "branches": [
     {
       "branch": "inventory_found",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "status": "finished",
       "expected_outcome": "found",
       "result": "live",
@@ -185,7 +217,7 @@
     },
     {
       "branch": "inventory_missing",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "status": "finished",
       "expected_outcome": "missing",
       "result": "live",
@@ -193,7 +225,7 @@
     },
     {
       "branch": "rollback_not_blocked",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "status": "finished",
       "expected_outcome": "not_blocked",
       "result": "live",
@@ -201,7 +233,7 @@
     },
     {
       "branch": "block_new",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "status": "finished",
       "expected_outcome": "blocked",
       "result": "live",
@@ -209,7 +241,7 @@
     },
     {
       "branch": "block_already_blocked",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "status": "finished",
       "expected_outcome": "already_blocked",
       "result": "live",
@@ -217,7 +249,7 @@
     },
     {
       "branch": "rollback_rolled_back",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "status": "finished",
       "expected_outcome": "rolled_back",
       "result": "live",
@@ -225,7 +257,7 @@
     },
     {
       "branch": "provision_already_present",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "status": "finished",
       "expected_outcome": "already_present",
       "result": "live",
@@ -233,7 +265,7 @@
     },
     {
       "branch": "provision_retired",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "status": "finished",
       "expected_outcome": "retired",
       "result": "live",
@@ -241,10 +273,6 @@
     }
   ],
   "not_live_testable": [
-    {
-      "item": "401 under a configuration with a wrong client secret",
-      "reason": "needs a second configuration on the box; tools/capture_nsg.py captures the 401 with a wrong secret"
-    },
     {
       "item": "HTTP 429 from Azure Resource Manager",
       "reason": "throttling cannot be provoked on demand; the 429 mock is synthetic"

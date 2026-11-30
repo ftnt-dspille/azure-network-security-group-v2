@@ -14,6 +14,7 @@ to another host.
 
 from __future__ import annotations
 
+import hashlib
 import threading
 import time
 from urllib.parse import unquote, urlparse
@@ -108,7 +109,10 @@ class AzureNetworkSecurityGroupClient:
 
     # -- token ------------------------------------------------------------
     def _cache_key(self):
-        return (self.authority, self.tenant_id, self.client_id)
+        # The secret is part of the key (as a digest, never stored in clear): a configuration with the same
+        # tenant and client but a wrong secret must be refused by Entra, not served another configuration's token.
+        fingerprint = hashlib.sha256(self.client_secret.encode('utf-8')).hexdigest()
+        return (self.authority, self.tenant_id, self.client_id, fingerprint)
 
     def get_token(self) -> str:
         with _token_lock:

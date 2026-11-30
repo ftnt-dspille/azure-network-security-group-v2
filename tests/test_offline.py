@@ -12,6 +12,7 @@ from pathlib import Path
 
 import pytest
 from conftest import CONNECTOR_DIR, FIXTURES, ZERO_GUID, config, load_fixture
+from nsgv2 import connections
 
 from nsgv2 import connections
 from nsgv2.connections import AzureNetworkSecurityGroupClient, safe_path
@@ -128,6 +129,17 @@ def test_token_is_cached_across_operations(replay):
     run_operation('list_of_subscriptions', cfg, {})
     run_operation('list_of_subscriptions', cfg, {})
     assert STATE.token_hits == 1, 'the second operation must reuse the cached token'
+
+
+def test_a_different_secret_never_reuses_a_cached_token(replay):
+    from conftest import AzureNetworkSecurityGroupClient
+    data = load_fixture('live/list_of_subscriptions.json')
+    cfg = replay(data['arm'])
+    run_operation('list_of_subscriptions', cfg, {})  # caches the token for the configured secret
+    other = AzureNetworkSecurityGroupClient(dict(cfg, client_secret='not-the-real-secret'))
+    real = AzureNetworkSecurityGroupClient(cfg)
+    assert other._cache_key() != real._cache_key(), 'a wrong secret must not share the cached token'
+    assert 'secret-example' not in repr(list(connections._token_cache)), 'the cache holds a digest, not the secret'
 
 
 def test_add_rule_refuses_a_taken_name_without_writing(replay):
