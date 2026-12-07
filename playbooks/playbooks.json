@@ -9,11 +9,11 @@
   "data": [
     {
       "@type": "WorkflowCollection",
-      "name": "Azure Network Security Group v2 - use cases",
+      "name": "Sample - Azure Network Security Group v2 - 2.0.3",
       "description": "Use-case playbooks for the \"Azure Network Security Group v2\" connector: inventory, block a source address with a deny rule, roll the block back, and a provision-and-retire test. Clone these into your own collection before editing; the sample collection is replaced on connector upgrade.",
       "visible": true,
       "image": null,
-      "uuid": "c446eb4c-c16b-5852-a641-d8c5c74c7b0a",
+      "uuid": "db6db334-26d0-5202-9a0b-e8fe0d55b067",
       "recordTags": [
         "azure-network-security-group-v2",
         "Microsoft",
@@ -37,10 +37,10 @@
             "nsg_name"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795976632,
-          "collection": "/api/3/workflow_collections/c446eb4c-c16b-5852-a641-d8c5c74c7b0a",
+          "lastModifyDate": 1796687358,
+          "collection": "/api/3/workflow_collections/db6db334-26d0-5202-9a0b-e8fe0d55b067",
           "versions": [],
-          "triggerStep": "/api/3/workflow_steps/d6e47261-2190-55c8-983c-66b3e89be663",
+          "triggerStep": "/api/3/workflow_steps/dd40a0aa-3e00-54b0-85d6-3f76155ae064",
           "steps": [
             {
               "@type": "WorkflowStep",
@@ -51,17 +51,23 @@
                   {
                     "name": "subscription_id",
                     "type": "string",
-                    "label": "Subscription ID"
+                    "label": "Subscription ID",
+                    "formType": "text",
+                    "dataType": "text"
                   },
                   {
                     "name": "resource_group_name",
                     "type": "string",
-                    "label": "Resource Group Name"
+                    "label": "Resource Group Name",
+                    "formType": "text",
+                    "dataType": "text"
                   },
                   {
                     "name": "nsg_name",
                     "type": "string",
-                    "label": "Network Security Group Name"
+                    "label": "Network Security Group Name",
+                    "formType": "text",
+                    "dataType": "text"
                   }
                 ],
                 "title": "Run NSG Inventory Check",
@@ -103,7 +109,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
               "group": null,
-              "uuid": "d6e47261-2190-55c8-983c-66b3e89be663"
+              "uuid": "dd40a0aa-3e00-54b0-85d6-3f76155ae064"
             },
             {
               "@type": "WorkflowStep",
@@ -119,7 +125,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "6704b84a-3f99-57d7-adb4-74dbf48980bd"
+              "uuid": "4ac93f05-4810-52d2-b833-404f8c6cf78e"
             },
             {
               "@type": "WorkflowStep",
@@ -133,14 +139,19 @@
                   "subscription_id": "{{ vars.subscription_id }}",
                   "resource_group_name": "{{ vars.resource_group_name }}"
                 },
-                "mock_result": "{\n  \"data\": {\n    \"names\": [\n      \"nsg-example\"\n    ],\n    \"count\": 1\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"list_of_network_security_groups_only_names\"\n}"
+                "mock_result": "{\n  \"data\": {\n    \"names\": [\n      \"nsg-example\"\n    ],\n    \"count\": 1\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"list_of_network_security_groups_only_names\"\n}",
+                "version": "2.0.3",
+                "name": "Azure Network Security Group v2",
+                "operationTitle": "List of Network Security Group Names",
+                "step_variables": [],
+                "pickFromTenant": false
               },
               "status": null,
               "top": "380",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "00505d2d-ec98-524b-88c8-8026ea14783a"
+              "uuid": "37b654fa-c7aa-5eb3-ac20-9afdcb758ab7"
             },
             {
               "@type": "WorkflowStep",
@@ -151,13 +162,13 @@
                   {
                     "option": "NSG is in the resource group",
                     "condition": "{{ vars.nsg_name in vars.steps.List_NSG_Names.data.names }}",
-                    "step_iri": "/api/3/workflow_steps/15c1e58a-2f63-5b67-9f9c-8d46ab2cb22b",
+                    "step_iri": "/api/3/workflow_steps/f7282eb8-ba46-5469-bfd9-0100fe792e86",
                     "step_name": "Get NSG"
                   },
                   {
                     "option": "Else",
                     "default": true,
-                    "step_iri": "/api/3/workflow_steps/98c22150-2ce5-5083-8c92-37d1824d11a5",
+                    "step_iri": "/api/3/workflow_steps/406cf9bd-4641-5b69-a753-b5753e89c98b",
                     "step_name": "Mark Missing"
                   }
                 ]
@@ -167,7 +178,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
-              "uuid": "36b7b2d9-aca6-537c-97f9-3ffd7c28c347"
+              "uuid": "fb37c4a1-c0e8-57ce-8018-c95edd667b4a"
             },
             {
               "@type": "WorkflowStep",
@@ -182,14 +193,19 @@
                   "resource_group_name": "{{ vars.resource_group_name }}",
                   "nsg_name": "{{ vars.nsg_name }}"
                 },
-                "mock_result": "{\n  \"data\": {\n    \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example\",\n    \"name\": \"nsg-example\",\n    \"type\": \"Microsoft.Network/networkSecurityGroups\",\n    \"location\": \"eastus\",\n    \"properties\": {\n      \"securityRules\": [\n        {\n          \"name\": \"allow-https-inbound\"\n        }\n      ]\n    }\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"get_network_security_group_info\"\n}"
+                "mock_result": "{\n  \"data\": {\n    \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example\",\n    \"name\": \"nsg-example\",\n    \"type\": \"Microsoft.Network/networkSecurityGroups\",\n    \"location\": \"eastus\",\n    \"properties\": {\n      \"securityRules\": [\n        {\n          \"name\": \"allow-https-inbound\"\n        }\n      ]\n    }\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"get_network_security_group_info\"\n}",
+                "version": "2.0.3",
+                "name": "Azure Network Security Group v2",
+                "operationTitle": "Get Network Security Group Info",
+                "step_variables": [],
+                "pickFromTenant": false
               },
               "status": null,
               "top": "640",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "15c1e58a-2f63-5b67-9f9c-8d46ab2cb22b"
+              "uuid": "f7282eb8-ba46-5469-bfd9-0100fe792e86"
             },
             {
               "@type": "WorkflowStep",
@@ -205,7 +221,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "ade77dc3-a2d3-5622-8598-6a30e823ccd2"
+              "uuid": "4afaa4ee-14d6-5322-9208-ed44cef599ce"
             },
             {
               "@type": "WorkflowStep",
@@ -221,7 +237,7 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "98c22150-2ce5-5083-8c92-37d1824d11a5"
+              "uuid": "406cf9bd-4641-5b69-a753-b5753e89c98b"
             },
             {
               "@type": "WorkflowStep",
@@ -243,96 +259,96 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "46642746-622f-520a-a731-a98bfe90c925"
+              "uuid": "211435a9-5e45-5caa-bf73-e2f3ac7cd7a3"
             }
           ],
           "routes": [
             {
               "@type": "WorkflowRoute",
               "name": "Start -> Resolve Inputs",
-              "targetStep": "/api/3/workflow_steps/6704b84a-3f99-57d7-adb4-74dbf48980bd",
-              "sourceStep": "/api/3/workflow_steps/d6e47261-2190-55c8-983c-66b3e89be663",
+              "targetStep": "/api/3/workflow_steps/4ac93f05-4810-52d2-b833-404f8c6cf78e",
+              "sourceStep": "/api/3/workflow_steps/dd40a0aa-3e00-54b0-85d6-3f76155ae064",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "1a30d030-19a8-5439-bc70-97ab940277ec"
+              "uuid": "795650cc-93cc-5022-9d90-2463cfab7ed9"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Resolve Inputs -> List NSG Names",
-              "targetStep": "/api/3/workflow_steps/00505d2d-ec98-524b-88c8-8026ea14783a",
-              "sourceStep": "/api/3/workflow_steps/6704b84a-3f99-57d7-adb4-74dbf48980bd",
+              "targetStep": "/api/3/workflow_steps/37b654fa-c7aa-5eb3-ac20-9afdcb758ab7",
+              "sourceStep": "/api/3/workflow_steps/4ac93f05-4810-52d2-b833-404f8c6cf78e",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "65d9531a-d3b8-572f-be1a-db78a8c3474f"
+              "uuid": "0400e196-9ba2-5b6b-9f88-5d9922b2d3b0"
             },
             {
               "@type": "WorkflowRoute",
               "name": "List NSG Names -> NSG Listed",
-              "targetStep": "/api/3/workflow_steps/36b7b2d9-aca6-537c-97f9-3ffd7c28c347",
-              "sourceStep": "/api/3/workflow_steps/00505d2d-ec98-524b-88c8-8026ea14783a",
+              "targetStep": "/api/3/workflow_steps/fb37c4a1-c0e8-57ce-8018-c95edd667b4a",
+              "sourceStep": "/api/3/workflow_steps/37b654fa-c7aa-5eb3-ac20-9afdcb758ab7",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "04f99fdf-887a-599e-bdea-128f0eab0575"
+              "uuid": "2d021d1b-310d-5df5-9bd5-a2bc03dfc4cd"
             },
             {
               "@type": "WorkflowRoute",
               "name": "NSG Listed -> Get NSG",
-              "targetStep": "/api/3/workflow_steps/15c1e58a-2f63-5b67-9f9c-8d46ab2cb22b",
-              "sourceStep": "/api/3/workflow_steps/36b7b2d9-aca6-537c-97f9-3ffd7c28c347",
+              "targetStep": "/api/3/workflow_steps/f7282eb8-ba46-5469-bfd9-0100fe792e86",
+              "sourceStep": "/api/3/workflow_steps/fb37c4a1-c0e8-57ce-8018-c95edd667b4a",
               "label": "NSG is in the resource group",
               "isExecuted": false,
               "group": null,
-              "uuid": "fdfd869f-f259-592e-801d-6effff4416e9"
+              "uuid": "27daec70-90b0-5077-9206-52bd70239fd5"
             },
             {
               "@type": "WorkflowRoute",
               "name": "NSG Listed -> Mark Missing",
-              "targetStep": "/api/3/workflow_steps/98c22150-2ce5-5083-8c92-37d1824d11a5",
-              "sourceStep": "/api/3/workflow_steps/36b7b2d9-aca6-537c-97f9-3ffd7c28c347",
+              "targetStep": "/api/3/workflow_steps/406cf9bd-4641-5b69-a753-b5753e89c98b",
+              "sourceStep": "/api/3/workflow_steps/fb37c4a1-c0e8-57ce-8018-c95edd667b4a",
               "label": "Else",
               "isExecuted": false,
               "group": null,
-              "uuid": "dd3a64ef-b5c2-5984-8a6d-3a6735ba7f9a"
+              "uuid": "b7165732-3886-51d1-86c9-587ed1afc55f"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Get NSG -> Mark Found",
-              "targetStep": "/api/3/workflow_steps/ade77dc3-a2d3-5622-8598-6a30e823ccd2",
-              "sourceStep": "/api/3/workflow_steps/15c1e58a-2f63-5b67-9f9c-8d46ab2cb22b",
+              "targetStep": "/api/3/workflow_steps/4afaa4ee-14d6-5322-9208-ed44cef599ce",
+              "sourceStep": "/api/3/workflow_steps/f7282eb8-ba46-5469-bfd9-0100fe792e86",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "4d520503-c823-5bd7-9919-9d9dcac93fbf"
+              "uuid": "41cd15c8-e7aa-5284-b07b-6c80377d601b"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Mark Found -> End Inventory",
-              "targetStep": "/api/3/workflow_steps/46642746-622f-520a-a731-a98bfe90c925",
-              "sourceStep": "/api/3/workflow_steps/ade77dc3-a2d3-5622-8598-6a30e823ccd2",
+              "targetStep": "/api/3/workflow_steps/211435a9-5e45-5caa-bf73-e2f3ac7cd7a3",
+              "sourceStep": "/api/3/workflow_steps/4afaa4ee-14d6-5322-9208-ed44cef599ce",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "251f52bb-979a-51a0-8b23-0c6e08a57444"
+              "uuid": "007b00fe-0122-5f3a-921e-cc96e93e6271"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Mark Missing -> End Inventory",
-              "targetStep": "/api/3/workflow_steps/46642746-622f-520a-a731-a98bfe90c925",
-              "sourceStep": "/api/3/workflow_steps/98c22150-2ce5-5083-8c92-37d1824d11a5",
+              "targetStep": "/api/3/workflow_steps/211435a9-5e45-5caa-bf73-e2f3ac7cd7a3",
+              "sourceStep": "/api/3/workflow_steps/406cf9bd-4641-5b69-a753-b5753e89c98b",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "e1a0632b-5ab9-551d-844d-f3049110aa96"
+              "uuid": "4aa98630-617a-5612-9945-946429e02b47"
             }
           ],
           "groups": [],
           "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
           "playbookOrigin": null,
           "isEditable": true,
-          "uuid": "e5e82ec5-f3d6-5a70-b37a-95c1abb0b51a",
+          "uuid": "44a8ff61-bd08-595c-8e2f-e2ebe1ceb721",
           "owners": [],
           "isPrivate": false
         },
@@ -355,10 +371,10 @@
             "priority"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795976632,
-          "collection": "/api/3/workflow_collections/c446eb4c-c16b-5852-a641-d8c5c74c7b0a",
+          "lastModifyDate": 1796687358,
+          "collection": "/api/3/workflow_collections/db6db334-26d0-5202-9a0b-e8fe0d55b067",
           "versions": [],
-          "triggerStep": "/api/3/workflow_steps/73cd5fcf-0ae6-5cb3-b228-7a623ec3d6d2",
+          "triggerStep": "/api/3/workflow_steps/f067bfa1-210f-586a-8e36-3c625ff3e095",
           "steps": [
             {
               "@type": "WorkflowStep",
@@ -369,27 +385,37 @@
                   {
                     "name": "subscription_id",
                     "type": "string",
-                    "label": "Subscription ID"
+                    "label": "Subscription ID",
+                    "formType": "text",
+                    "dataType": "text"
                   },
                   {
                     "name": "resource_group_name",
                     "type": "string",
-                    "label": "Resource Group Name"
+                    "label": "Resource Group Name",
+                    "formType": "text",
+                    "dataType": "text"
                   },
                   {
                     "name": "nsg_name",
                     "type": "string",
-                    "label": "Network Security Group Name"
+                    "label": "Network Security Group Name",
+                    "formType": "text",
+                    "dataType": "text"
                   },
                   {
                     "name": "ip_address",
                     "type": "string",
-                    "label": "Source IP Address or CIDR"
+                    "label": "Source IP Address or CIDR",
+                    "formType": "text",
+                    "dataType": "text"
                   },
                   {
                     "name": "priority",
                     "type": "string",
-                    "label": "Rule Priority (default 200)"
+                    "label": "Rule Priority (default 200)",
+                    "formType": "text",
+                    "dataType": "text"
                   }
                 ],
                 "title": "Run NSG Block Source IP",
@@ -433,7 +459,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
               "group": null,
-              "uuid": "73cd5fcf-0ae6-5cb3-b228-7a623ec3d6d2"
+              "uuid": "f067bfa1-210f-586a-8e36-3c625ff3e095"
             },
             {
               "@type": "WorkflowStep",
@@ -452,7 +478,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "447219f5-3d94-5a5c-b553-76b7112a755c"
+              "uuid": "362294ef-f74a-5712-90b6-66f840a44d1c"
             },
             {
               "@type": "WorkflowStep",
@@ -467,14 +493,19 @@
                   "resource_group_name": "{{ vars.resource_group_name }}",
                   "nsg_name": "{{ vars.nsg_name }}"
                 },
-                "mock_result": "{\n  \"data\": {\n    \"rule_names\": [\n      \"allow-https-inbound\",\n      \"allow-ssh-mgmt\",\n      \"deny-telnet\"\n    ],\n    \"count\": 3\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"list_of_rule_names_in_a_nsg\"\n}"
+                "mock_result": "{\n  \"data\": {\n    \"rule_names\": [\n      \"allow-https-inbound\",\n      \"allow-ssh-mgmt\",\n      \"deny-telnet\"\n    ],\n    \"count\": 3\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"list_of_rule_names_in_a_nsg\"\n}",
+                "version": "2.0.3",
+                "name": "Azure Network Security Group v2",
+                "operationTitle": "List of Rule Names in a Network Security Group",
+                "step_variables": [],
+                "pickFromTenant": false
               },
               "status": null,
               "top": "380",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "ef42c3ea-d592-55c9-b427-b272a93c9b47"
+              "uuid": "c4d68adb-78ca-5861-938d-5a229ae71f83"
             },
             {
               "@type": "WorkflowStep",
@@ -485,13 +516,13 @@
                   {
                     "option": "Block rule is already in the NSG",
                     "condition": "{{ vars.rule_name in vars.steps.List_Rule_Names.data.rule_names }}",
-                    "step_iri": "/api/3/workflow_steps/df150024-dc34-5522-9f56-59d494d9ef3e",
+                    "step_iri": "/api/3/workflow_steps/66c64ec1-cc14-54d7-a52a-a5dbb343d67b",
                     "step_name": "Mark Already Blocked"
                   },
                   {
                     "option": "Else",
                     "default": true,
-                    "step_iri": "/api/3/workflow_steps/ccc90d5e-9a23-5195-8922-ef031754ba4b",
+                    "step_iri": "/api/3/workflow_steps/f2a0eda7-16d7-569a-83da-bef7218866ac",
                     "step_name": "Add Deny Rule"
                   }
                 ]
@@ -501,7 +532,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
-              "uuid": "06c464d4-ba95-512a-b855-569bd294ccf2"
+              "uuid": "f9cdae36-8565-5c7d-a59f-71799a78706b"
             },
             {
               "@type": "WorkflowStep",
@@ -531,14 +562,19 @@
                     }
                   ]
                 },
-                "mock_result": "{\n  \"data\": {\n    \"name\": \"nsg-example\",\n    \"type\": \"Microsoft.Network/networkSecurityGroups\",\n    \"location\": \"eastus\",\n    \"properties\": {\n      \"securityRules\": [\n        {\n          \"name\": \"block-203-0-113-10\"\n        }\n      ]\n    }\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"update_network_security_group\"\n}"
+                "mock_result": "{\n  \"data\": {\n    \"name\": \"nsg-example\",\n    \"type\": \"Microsoft.Network/networkSecurityGroups\",\n    \"location\": \"eastus\",\n    \"properties\": {\n      \"securityRules\": [\n        {\n          \"name\": \"block-203-0-113-10\"\n        }\n      ]\n    }\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"update_network_security_group\"\n}",
+                "version": "2.0.3",
+                "name": "Azure Network Security Group v2",
+                "operationTitle": "Update Network Security Group",
+                "step_variables": [],
+                "pickFromTenant": false
               },
               "status": null,
               "top": "640",
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "ccc90d5e-9a23-5195-8922-ef031754ba4b"
+              "uuid": "f2a0eda7-16d7-569a-83da-bef7218866ac"
             },
             {
               "@type": "WorkflowStep",
@@ -554,7 +590,7 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "ad6b0365-c322-5ca3-ae95-a052f30e0f8d"
+              "uuid": "2e1c1308-005b-5287-8e46-2c74e941e354"
             },
             {
               "@type": "WorkflowStep",
@@ -570,7 +606,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "df150024-dc34-5522-9f56-59d494d9ef3e"
+              "uuid": "66c64ec1-cc14-54d7-a52a-a5dbb343d67b"
             },
             {
               "@type": "WorkflowStep",
@@ -592,96 +628,96 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "e5de9133-0ff8-5021-957d-689d03c8e1e8"
+              "uuid": "7d6efd38-ebab-5472-ba83-076eabe44cd1"
             }
           ],
           "routes": [
             {
               "@type": "WorkflowRoute",
               "name": "Start -> Resolve Inputs",
-              "targetStep": "/api/3/workflow_steps/447219f5-3d94-5a5c-b553-76b7112a755c",
-              "sourceStep": "/api/3/workflow_steps/73cd5fcf-0ae6-5cb3-b228-7a623ec3d6d2",
+              "targetStep": "/api/3/workflow_steps/362294ef-f74a-5712-90b6-66f840a44d1c",
+              "sourceStep": "/api/3/workflow_steps/f067bfa1-210f-586a-8e36-3c625ff3e095",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "5acf1a53-95f4-5395-aa9b-527983f656d8"
+              "uuid": "2dca3df9-869f-562f-9793-84ab190930eb"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Resolve Inputs -> List Rule Names",
-              "targetStep": "/api/3/workflow_steps/ef42c3ea-d592-55c9-b427-b272a93c9b47",
-              "sourceStep": "/api/3/workflow_steps/447219f5-3d94-5a5c-b553-76b7112a755c",
+              "targetStep": "/api/3/workflow_steps/c4d68adb-78ca-5861-938d-5a229ae71f83",
+              "sourceStep": "/api/3/workflow_steps/362294ef-f74a-5712-90b6-66f840a44d1c",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "955386b9-f6ec-5fff-9543-6c2111e64ff9"
+              "uuid": "ef0606af-fdc5-5f5b-a36d-4c9a0054df9c"
             },
             {
               "@type": "WorkflowRoute",
               "name": "List Rule Names -> Already Blocked",
-              "targetStep": "/api/3/workflow_steps/06c464d4-ba95-512a-b855-569bd294ccf2",
-              "sourceStep": "/api/3/workflow_steps/ef42c3ea-d592-55c9-b427-b272a93c9b47",
+              "targetStep": "/api/3/workflow_steps/f9cdae36-8565-5c7d-a59f-71799a78706b",
+              "sourceStep": "/api/3/workflow_steps/c4d68adb-78ca-5861-938d-5a229ae71f83",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "616e1893-8b8f-5f43-9fa8-844d1e82fa81"
+              "uuid": "f73a8ed5-e0bb-586f-aa8a-8e51ea4542ed"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Already Blocked -> Mark Already Blocked",
-              "targetStep": "/api/3/workflow_steps/df150024-dc34-5522-9f56-59d494d9ef3e",
-              "sourceStep": "/api/3/workflow_steps/06c464d4-ba95-512a-b855-569bd294ccf2",
+              "targetStep": "/api/3/workflow_steps/66c64ec1-cc14-54d7-a52a-a5dbb343d67b",
+              "sourceStep": "/api/3/workflow_steps/f9cdae36-8565-5c7d-a59f-71799a78706b",
               "label": "Block rule is already in the NSG",
               "isExecuted": false,
               "group": null,
-              "uuid": "4b2af1c5-6a5a-56f7-85fd-ff60fff4fdfa"
+              "uuid": "45e24a79-3239-5f5d-a6b7-1bd49cadb160"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Already Blocked -> Add Deny Rule",
-              "targetStep": "/api/3/workflow_steps/ccc90d5e-9a23-5195-8922-ef031754ba4b",
-              "sourceStep": "/api/3/workflow_steps/06c464d4-ba95-512a-b855-569bd294ccf2",
+              "targetStep": "/api/3/workflow_steps/f2a0eda7-16d7-569a-83da-bef7218866ac",
+              "sourceStep": "/api/3/workflow_steps/f9cdae36-8565-5c7d-a59f-71799a78706b",
               "label": "Else",
               "isExecuted": false,
               "group": null,
-              "uuid": "a8fd7a0a-d356-51ee-af51-884707eaddc2"
+              "uuid": "00e26806-70f8-56f6-982c-2b526a3fa677"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Add Deny Rule -> Mark Blocked",
-              "targetStep": "/api/3/workflow_steps/ad6b0365-c322-5ca3-ae95-a052f30e0f8d",
-              "sourceStep": "/api/3/workflow_steps/ccc90d5e-9a23-5195-8922-ef031754ba4b",
+              "targetStep": "/api/3/workflow_steps/2e1c1308-005b-5287-8e46-2c74e941e354",
+              "sourceStep": "/api/3/workflow_steps/f2a0eda7-16d7-569a-83da-bef7218866ac",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "7129d910-d3eb-5546-a6fe-863b8945db4f"
+              "uuid": "97755fec-66ed-54f0-894b-df20cf2f8005"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Mark Blocked -> End Block",
-              "targetStep": "/api/3/workflow_steps/e5de9133-0ff8-5021-957d-689d03c8e1e8",
-              "sourceStep": "/api/3/workflow_steps/ad6b0365-c322-5ca3-ae95-a052f30e0f8d",
+              "targetStep": "/api/3/workflow_steps/7d6efd38-ebab-5472-ba83-076eabe44cd1",
+              "sourceStep": "/api/3/workflow_steps/2e1c1308-005b-5287-8e46-2c74e941e354",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "c8db3998-a8d2-5430-9487-bdc4ec8a99a0"
+              "uuid": "43a86199-8ac1-5b3b-9712-c7650ba3e7d0"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Mark Already Blocked -> End Block",
-              "targetStep": "/api/3/workflow_steps/e5de9133-0ff8-5021-957d-689d03c8e1e8",
-              "sourceStep": "/api/3/workflow_steps/df150024-dc34-5522-9f56-59d494d9ef3e",
+              "targetStep": "/api/3/workflow_steps/7d6efd38-ebab-5472-ba83-076eabe44cd1",
+              "sourceStep": "/api/3/workflow_steps/66c64ec1-cc14-54d7-a52a-a5dbb343d67b",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "e1718285-2fef-55d7-abe1-2f8b7e5dbc6f"
+              "uuid": "1db8f831-dffc-5ac8-a5b8-b2574f26ceaa"
             }
           ],
           "groups": [],
           "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
           "playbookOrigin": null,
           "isEditable": true,
-          "uuid": "0b50248f-4c4c-5ef5-8b1e-40661bb1240b",
+          "uuid": "794dc9fb-e44c-5d6e-a06d-93e031ee657d",
           "owners": [],
           "isPrivate": false
         },
@@ -703,10 +739,10 @@
             "ip_address"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795976632,
-          "collection": "/api/3/workflow_collections/c446eb4c-c16b-5852-a641-d8c5c74c7b0a",
+          "lastModifyDate": 1796687358,
+          "collection": "/api/3/workflow_collections/db6db334-26d0-5202-9a0b-e8fe0d55b067",
           "versions": [],
-          "triggerStep": "/api/3/workflow_steps/8d7d367d-4f89-5fb3-885f-7d1bc0725eff",
+          "triggerStep": "/api/3/workflow_steps/6f60cdb3-659c-54b9-a62b-e58ae9929785",
           "steps": [
             {
               "@type": "WorkflowStep",
@@ -717,22 +753,30 @@
                   {
                     "name": "subscription_id",
                     "type": "string",
-                    "label": "Subscription ID"
+                    "label": "Subscription ID",
+                    "formType": "text",
+                    "dataType": "text"
                   },
                   {
                     "name": "resource_group_name",
                     "type": "string",
-                    "label": "Resource Group Name"
+                    "label": "Resource Group Name",
+                    "formType": "text",
+                    "dataType": "text"
                   },
                   {
                     "name": "nsg_name",
                     "type": "string",
-                    "label": "Network Security Group Name"
+                    "label": "Network Security Group Name",
+                    "formType": "text",
+                    "dataType": "text"
                   },
                   {
                     "name": "ip_address",
                     "type": "string",
-                    "label": "Source IP Address or CIDR"
+                    "label": "Source IP Address or CIDR",
+                    "formType": "text",
+                    "dataType": "text"
                   }
                 ],
                 "title": "Run NSG Roll Back IP Block",
@@ -775,7 +819,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
               "group": null,
-              "uuid": "8d7d367d-4f89-5fb3-885f-7d1bc0725eff"
+              "uuid": "6f60cdb3-659c-54b9-a62b-e58ae9929785"
             },
             {
               "@type": "WorkflowStep",
@@ -792,7 +836,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "99372516-c5a2-585b-b9ca-9b66749ed2f3"
+              "uuid": "8bd1c9cf-c5b9-5f8e-9d40-efb37d5e3e04"
             },
             {
               "@type": "WorkflowStep",
@@ -807,14 +851,19 @@
                   "resource_group_name": "{{ vars.resource_group_name }}",
                   "nsg_name": "{{ vars.nsg_name }}"
                 },
-                "mock_result": "{\n  \"data\": {\n    \"rule_names\": [\n      \"allow-https-inbound\",\n      \"allow-ssh-mgmt\",\n      \"deny-telnet\",\n      \"block-203-0-113-10\"\n    ],\n    \"count\": 4\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"list_of_rule_names_in_a_nsg\"\n}"
+                "mock_result": "{\n  \"data\": {\n    \"rule_names\": [\n      \"allow-https-inbound\",\n      \"allow-ssh-mgmt\",\n      \"deny-telnet\",\n      \"block-203-0-113-10\"\n    ],\n    \"count\": 4\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"list_of_rule_names_in_a_nsg\"\n}",
+                "version": "2.0.3",
+                "name": "Azure Network Security Group v2",
+                "operationTitle": "List of Rule Names in a Network Security Group",
+                "step_variables": [],
+                "pickFromTenant": false
               },
               "status": null,
               "top": "380",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "318b5595-5090-5440-bbf6-661e4ff3f770"
+              "uuid": "800e7727-04a5-58f8-8a3f-5a109fe7f607"
             },
             {
               "@type": "WorkflowStep",
@@ -825,13 +874,13 @@
                   {
                     "option": "Block rule is in the NSG",
                     "condition": "{{ vars.rule_name in vars.steps.List_Rule_Names.data.rule_names }}",
-                    "step_iri": "/api/3/workflow_steps/066f414b-f9e0-5d45-957f-14e45228569a",
+                    "step_iri": "/api/3/workflow_steps/a28d17f2-842f-5fe8-8560-7290840d649b",
                     "step_name": "Remove Block Rule"
                   },
                   {
                     "option": "Else",
                     "default": true,
-                    "step_iri": "/api/3/workflow_steps/85d994df-5972-515e-97cc-7a9d57863ef8",
+                    "step_iri": "/api/3/workflow_steps/df26a12a-281b-5ef0-a04e-bdaa2cd8c618",
                     "step_name": "Mark Not Blocked"
                   }
                 ]
@@ -841,7 +890,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
-              "uuid": "90bfd057-70df-5ff4-bf89-6f1906646515"
+              "uuid": "b4b671fb-b543-5856-99dc-e74c1d9a5e93"
             },
             {
               "@type": "WorkflowStep",
@@ -860,14 +909,19 @@
                     "{{ vars.rule_name }}"
                   ]
                 },
-                "mock_result": "{\n  \"data\": {\n    \"name\": \"nsg-example\",\n    \"type\": \"Microsoft.Network/networkSecurityGroups\",\n    \"location\": \"eastus\",\n    \"properties\": {\n      \"securityRules\": [\n        {\n          \"name\": \"allow-https-inbound\"\n        }\n      ]\n    }\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"update_network_security_group\"\n}"
+                "mock_result": "{\n  \"data\": {\n    \"name\": \"nsg-example\",\n    \"type\": \"Microsoft.Network/networkSecurityGroups\",\n    \"location\": \"eastus\",\n    \"properties\": {\n      \"securityRules\": [\n        {\n          \"name\": \"allow-https-inbound\"\n        }\n      ]\n    }\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"update_network_security_group\"\n}",
+                "version": "2.0.3",
+                "name": "Azure Network Security Group v2",
+                "operationTitle": "Update Network Security Group",
+                "step_variables": [],
+                "pickFromTenant": false
               },
               "status": null,
               "top": "640",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "066f414b-f9e0-5d45-957f-14e45228569a"
+              "uuid": "a28d17f2-842f-5fe8-8560-7290840d649b"
             },
             {
               "@type": "WorkflowStep",
@@ -882,7 +936,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "c02bcc77-bd41-5b1e-ba4f-5e1edc2afb40"
+              "uuid": "c205e60b-b35e-596c-89d4-3d72f805f9e0"
             },
             {
               "@type": "WorkflowStep",
@@ -897,7 +951,7 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "85d994df-5972-515e-97cc-7a9d57863ef8"
+              "uuid": "df26a12a-281b-5ef0-a04e-bdaa2cd8c618"
             },
             {
               "@type": "WorkflowStep",
@@ -919,96 +973,96 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "5fec691a-d613-5b15-a61b-602c197ecfe2"
+              "uuid": "8062b782-bfc6-5632-bdf1-8f9216cc7b8c"
             }
           ],
           "routes": [
             {
               "@type": "WorkflowRoute",
               "name": "Start -> Resolve Inputs",
-              "targetStep": "/api/3/workflow_steps/99372516-c5a2-585b-b9ca-9b66749ed2f3",
-              "sourceStep": "/api/3/workflow_steps/8d7d367d-4f89-5fb3-885f-7d1bc0725eff",
+              "targetStep": "/api/3/workflow_steps/8bd1c9cf-c5b9-5f8e-9d40-efb37d5e3e04",
+              "sourceStep": "/api/3/workflow_steps/6f60cdb3-659c-54b9-a62b-e58ae9929785",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "c6e78193-085d-5be4-8456-f57480b37f13"
+              "uuid": "f13adb5c-428c-5afe-a210-d59c8e5454ca"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Resolve Inputs -> List Rule Names",
-              "targetStep": "/api/3/workflow_steps/318b5595-5090-5440-bbf6-661e4ff3f770",
-              "sourceStep": "/api/3/workflow_steps/99372516-c5a2-585b-b9ca-9b66749ed2f3",
+              "targetStep": "/api/3/workflow_steps/800e7727-04a5-58f8-8a3f-5a109fe7f607",
+              "sourceStep": "/api/3/workflow_steps/8bd1c9cf-c5b9-5f8e-9d40-efb37d5e3e04",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "ee386917-f962-5ea4-9206-ab873b7aba09"
+              "uuid": "6f55eb4c-00f0-5a7a-98c5-c2000271176a"
             },
             {
               "@type": "WorkflowRoute",
               "name": "List Rule Names -> Block Present",
-              "targetStep": "/api/3/workflow_steps/90bfd057-70df-5ff4-bf89-6f1906646515",
-              "sourceStep": "/api/3/workflow_steps/318b5595-5090-5440-bbf6-661e4ff3f770",
+              "targetStep": "/api/3/workflow_steps/b4b671fb-b543-5856-99dc-e74c1d9a5e93",
+              "sourceStep": "/api/3/workflow_steps/800e7727-04a5-58f8-8a3f-5a109fe7f607",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "f410c76a-9fea-54f6-88af-690dac619e9e"
+              "uuid": "5c3c8990-1cf7-5728-9282-c8ab36daf6e5"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Block Present -> Remove Block Rule",
-              "targetStep": "/api/3/workflow_steps/066f414b-f9e0-5d45-957f-14e45228569a",
-              "sourceStep": "/api/3/workflow_steps/90bfd057-70df-5ff4-bf89-6f1906646515",
+              "targetStep": "/api/3/workflow_steps/a28d17f2-842f-5fe8-8560-7290840d649b",
+              "sourceStep": "/api/3/workflow_steps/b4b671fb-b543-5856-99dc-e74c1d9a5e93",
               "label": "Block rule is in the NSG",
               "isExecuted": false,
               "group": null,
-              "uuid": "f3dedc6f-875e-56ec-b505-3492a677b314"
+              "uuid": "484c504c-6a95-596c-89dd-85d8a8cda4a9"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Block Present -> Mark Not Blocked",
-              "targetStep": "/api/3/workflow_steps/85d994df-5972-515e-97cc-7a9d57863ef8",
-              "sourceStep": "/api/3/workflow_steps/90bfd057-70df-5ff4-bf89-6f1906646515",
+              "targetStep": "/api/3/workflow_steps/df26a12a-281b-5ef0-a04e-bdaa2cd8c618",
+              "sourceStep": "/api/3/workflow_steps/b4b671fb-b543-5856-99dc-e74c1d9a5e93",
               "label": "Else",
               "isExecuted": false,
               "group": null,
-              "uuid": "9697446b-3d51-5670-bf58-563d673dd903"
+              "uuid": "523611fe-a42c-5bce-8e24-5dbc0d584ff5"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Remove Block Rule -> Mark Rolled Back",
-              "targetStep": "/api/3/workflow_steps/c02bcc77-bd41-5b1e-ba4f-5e1edc2afb40",
-              "sourceStep": "/api/3/workflow_steps/066f414b-f9e0-5d45-957f-14e45228569a",
+              "targetStep": "/api/3/workflow_steps/c205e60b-b35e-596c-89d4-3d72f805f9e0",
+              "sourceStep": "/api/3/workflow_steps/a28d17f2-842f-5fe8-8560-7290840d649b",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "4eb00b44-5f4d-5818-9cfc-b52b6fcf7835"
+              "uuid": "14b79001-1a35-507f-b69d-56ce56f69130"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Mark Rolled Back -> End Roll Back",
-              "targetStep": "/api/3/workflow_steps/5fec691a-d613-5b15-a61b-602c197ecfe2",
-              "sourceStep": "/api/3/workflow_steps/c02bcc77-bd41-5b1e-ba4f-5e1edc2afb40",
+              "targetStep": "/api/3/workflow_steps/8062b782-bfc6-5632-bdf1-8f9216cc7b8c",
+              "sourceStep": "/api/3/workflow_steps/c205e60b-b35e-596c-89d4-3d72f805f9e0",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "14f17a06-6f22-57f9-83bc-daaf5cff5595"
+              "uuid": "dc58dc4e-2aba-5ef9-8d6b-80b54e7d31bf"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Mark Not Blocked -> End Roll Back",
-              "targetStep": "/api/3/workflow_steps/5fec691a-d613-5b15-a61b-602c197ecfe2",
-              "sourceStep": "/api/3/workflow_steps/85d994df-5972-515e-97cc-7a9d57863ef8",
+              "targetStep": "/api/3/workflow_steps/8062b782-bfc6-5632-bdf1-8f9216cc7b8c",
+              "sourceStep": "/api/3/workflow_steps/df26a12a-281b-5ef0-a04e-bdaa2cd8c618",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "10ae1fb3-8a56-5658-9d40-aa85a40d1e89"
+              "uuid": "bbe3829c-b65c-5a4c-a4ba-ededd76245f7"
             }
           ],
           "groups": [],
           "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
           "playbookOrigin": null,
           "isEditable": true,
-          "uuid": "fd25004c-c61f-5965-8f2b-075d7aac4bc6",
+          "uuid": "4629d6fb-fc99-50c3-a116-7403f66533e8",
           "owners": [],
           "isPrivate": false
         },
@@ -1030,10 +1084,10 @@
             "location"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795976632,
-          "collection": "/api/3/workflow_collections/c446eb4c-c16b-5852-a641-d8c5c74c7b0a",
+          "lastModifyDate": 1796687358,
+          "collection": "/api/3/workflow_collections/db6db334-26d0-5202-9a0b-e8fe0d55b067",
           "versions": [],
-          "triggerStep": "/api/3/workflow_steps/d0fa31f7-bbfe-54b2-b332-8606f843c9c8",
+          "triggerStep": "/api/3/workflow_steps/547a2373-50b7-56de-8407-b5091ff31402",
           "steps": [
             {
               "@type": "WorkflowStep",
@@ -1044,22 +1098,30 @@
                   {
                     "name": "subscription_id",
                     "type": "string",
-                    "label": "Subscription ID"
+                    "label": "Subscription ID",
+                    "formType": "text",
+                    "dataType": "text"
                   },
                   {
                     "name": "resource_group_name",
                     "type": "string",
-                    "label": "Resource Group Name"
+                    "label": "Resource Group Name",
+                    "formType": "text",
+                    "dataType": "text"
                   },
                   {
                     "name": "nsg_name",
                     "type": "string",
-                    "label": "Test NSG Name"
+                    "label": "Test NSG Name",
+                    "formType": "text",
+                    "dataType": "text"
                   },
                   {
                     "name": "location",
                     "type": "string",
-                    "label": "Location"
+                    "label": "Location",
+                    "formType": "text",
+                    "dataType": "text"
                   }
                 ],
                 "title": "Run NSG Provision and Retire",
@@ -1102,7 +1164,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
               "group": null,
-              "uuid": "d0fa31f7-bbfe-54b2-b332-8606f843c9c8"
+              "uuid": "547a2373-50b7-56de-8407-b5091ff31402"
             },
             {
               "@type": "WorkflowStep",
@@ -1119,7 +1181,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "f8ae650d-ca9e-5b04-a662-9cb716b3a3f0"
+              "uuid": "fe70af6d-63a6-5fef-8a37-4e8350120e8c"
             },
             {
               "@type": "WorkflowStep",
@@ -1133,14 +1195,19 @@
                   "subscription_id": "{{ vars.subscription_id }}",
                   "resource_group_name": "{{ vars.resource_group_name }}"
                 },
-                "mock_result": "{\n  \"data\": {\n    \"names\": [\n      \"nsg-example\"\n    ],\n    \"count\": 1\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"list_of_network_security_groups_only_names\"\n}"
+                "mock_result": "{\n  \"data\": {\n    \"names\": [\n      \"nsg-example\"\n    ],\n    \"count\": 1\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"list_of_network_security_groups_only_names\"\n}",
+                "version": "2.0.3",
+                "name": "Azure Network Security Group v2",
+                "operationTitle": "List of Network Security Group Names",
+                "step_variables": [],
+                "pickFromTenant": false
               },
               "status": null,
               "top": "380",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "57b8e4a7-df0c-5ff0-829e-33fb37d775fb"
+              "uuid": "159f983d-83a7-56b9-a6a9-cc5ff3514a90"
             },
             {
               "@type": "WorkflowStep",
@@ -1151,13 +1218,13 @@
                   {
                     "option": "An NSG with this name already exists",
                     "condition": "{{ vars.nsg_name in vars.steps.List_NSG_Names.data.names }}",
-                    "step_iri": "/api/3/workflow_steps/6ca3a360-a3ab-5afa-9d46-06126497fa94",
+                    "step_iri": "/api/3/workflow_steps/1a29e9ca-8a3b-55da-abdc-4f99dfda3abf",
                     "step_name": "Mark Already Present"
                   },
                   {
                     "option": "Else",
                     "default": true,
-                    "step_iri": "/api/3/workflow_steps/5784a4f2-8cf8-5bf4-b4aa-11ab978f0aaf",
+                    "step_iri": "/api/3/workflow_steps/97c48a00-c034-5819-815f-6e8c8053466b",
                     "step_name": "Create Test NSG"
                   }
                 ]
@@ -1167,7 +1234,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
-              "uuid": "0186f854-9773-5629-8478-6b2d6d14ce51"
+              "uuid": "af68f5d1-7cf2-5c10-b431-bb9046f022ef"
             },
             {
               "@type": "WorkflowStep",
@@ -1184,14 +1251,19 @@
                   "location": "{{ vars.location }}",
                   "security_rules": []
                 },
-                "mock_result": "{\n  \"data\": {\n    \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created\",\n    \"name\": \"nsg-example-created\",\n    \"type\": \"Microsoft.Network/networkSecurityGroups\",\n    \"location\": \"eastus\",\n    \"properties\": {}\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"create_network_security_group\"\n}"
+                "mock_result": "{\n  \"data\": {\n    \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created\",\n    \"name\": \"nsg-example-created\",\n    \"type\": \"Microsoft.Network/networkSecurityGroups\",\n    \"location\": \"eastus\",\n    \"properties\": {}\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"create_network_security_group\"\n}",
+                "version": "2.0.3",
+                "name": "Azure Network Security Group v2",
+                "operationTitle": "Create Network Security Group",
+                "step_variables": [],
+                "pickFromTenant": false
               },
               "status": null,
               "top": "640",
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "5784a4f2-8cf8-5bf4-b4aa-11ab978f0aaf"
+              "uuid": "97c48a00-c034-5819-815f-6e8c8053466b"
             },
             {
               "@type": "WorkflowStep",
@@ -1206,14 +1278,19 @@
                   "resource_group_name": "{{ vars.resource_group_name }}",
                   "nsg_name": "{{ vars.nsg_name }}"
                 },
-                "mock_result": "{\n  \"data\": {\n    \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created\",\n    \"name\": \"nsg-example-created\",\n    \"type\": \"Microsoft.Network/networkSecurityGroups\",\n    \"location\": \"eastus\",\n    \"properties\": {}\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"get_network_security_group_info\"\n}"
+                "mock_result": "{\n  \"data\": {\n    \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created\",\n    \"name\": \"nsg-example-created\",\n    \"type\": \"Microsoft.Network/networkSecurityGroups\",\n    \"location\": \"eastus\",\n    \"properties\": {}\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"get_network_security_group_info\"\n}",
+                "version": "2.0.3",
+                "name": "Azure Network Security Group v2",
+                "operationTitle": "Get Network Security Group Info",
+                "step_variables": [],
+                "pickFromTenant": false
               },
               "status": null,
               "top": "770",
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "df0d3f53-29e2-5cf0-98b6-f79d4029b972"
+              "uuid": "300f26bf-d1ba-5488-88c7-d9b8c9bf8e50"
             },
             {
               "@type": "WorkflowStep",
@@ -1228,14 +1305,19 @@
                   "resource_group_name": "{{ vars.resource_group_name }}",
                   "nsg_name": "{{ vars.nsg_name }}"
                 },
-                "mock_result": "{\n  \"data\": {\n    \"deleted\": true,\n    \"nsg_name\": \"nsg-example-created\",\n    \"result\": \"nsg-example-created deleted\"\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"delete_network_security_group\"\n}"
+                "mock_result": "{\n  \"data\": {\n    \"deleted\": true,\n    \"nsg_name\": \"nsg-example-created\",\n    \"result\": \"nsg-example-created deleted\"\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"delete_network_security_group\"\n}",
+                "version": "2.0.3",
+                "name": "Azure Network Security Group v2",
+                "operationTitle": "Delete Network Security Group",
+                "step_variables": [],
+                "pickFromTenant": false
               },
               "status": null,
               "top": "900",
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "10bd158c-4bec-59fe-abd4-c87d1ce4f469"
+              "uuid": "da37e799-0445-5029-b948-3b08840994f2"
             },
             {
               "@type": "WorkflowStep",
@@ -1250,7 +1332,7 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "a98f5e46-fb28-5654-aeb0-af9c08f3d549"
+              "uuid": "7ff99d30-d030-509a-9c2b-9f77252c49e5"
             },
             {
               "@type": "WorkflowStep",
@@ -1265,7 +1347,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "6ca3a360-a3ab-5afa-9d46-06126497fa94"
+              "uuid": "1a29e9ca-8a3b-55da-abdc-4f99dfda3abf"
             },
             {
               "@type": "WorkflowStep",
@@ -1287,116 +1369,1369 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "f35a916f-d44c-5491-8e2a-f88761b3109c"
+              "uuid": "fe68f6d6-a3a9-5590-a240-991d93b18690"
             }
           ],
           "routes": [
             {
               "@type": "WorkflowRoute",
               "name": "Start -> Resolve Inputs",
-              "targetStep": "/api/3/workflow_steps/f8ae650d-ca9e-5b04-a662-9cb716b3a3f0",
-              "sourceStep": "/api/3/workflow_steps/d0fa31f7-bbfe-54b2-b332-8606f843c9c8",
+              "targetStep": "/api/3/workflow_steps/fe70af6d-63a6-5fef-8a37-4e8350120e8c",
+              "sourceStep": "/api/3/workflow_steps/547a2373-50b7-56de-8407-b5091ff31402",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "79c34770-b1bb-5d49-b9cb-34fc7780a005"
+              "uuid": "3e5610ed-7577-5b9d-b71b-f234dfbe8666"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Resolve Inputs -> List NSG Names",
-              "targetStep": "/api/3/workflow_steps/57b8e4a7-df0c-5ff0-829e-33fb37d775fb",
-              "sourceStep": "/api/3/workflow_steps/f8ae650d-ca9e-5b04-a662-9cb716b3a3f0",
+              "targetStep": "/api/3/workflow_steps/159f983d-83a7-56b9-a6a9-cc5ff3514a90",
+              "sourceStep": "/api/3/workflow_steps/fe70af6d-63a6-5fef-8a37-4e8350120e8c",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "c514b89b-d72b-524f-81ed-acea945d3d74"
+              "uuid": "9a72aba5-886e-5fcf-a30d-e19dd534d374"
             },
             {
               "@type": "WorkflowRoute",
               "name": "List NSG Names -> Name Taken",
-              "targetStep": "/api/3/workflow_steps/0186f854-9773-5629-8478-6b2d6d14ce51",
-              "sourceStep": "/api/3/workflow_steps/57b8e4a7-df0c-5ff0-829e-33fb37d775fb",
+              "targetStep": "/api/3/workflow_steps/af68f5d1-7cf2-5c10-b431-bb9046f022ef",
+              "sourceStep": "/api/3/workflow_steps/159f983d-83a7-56b9-a6a9-cc5ff3514a90",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "d7eb2a53-a449-5de4-ac8b-7afbb47a2d74"
+              "uuid": "6f3a489f-0b94-5fe6-be1c-2604a864ad4a"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Name Taken -> Mark Already Present",
-              "targetStep": "/api/3/workflow_steps/6ca3a360-a3ab-5afa-9d46-06126497fa94",
-              "sourceStep": "/api/3/workflow_steps/0186f854-9773-5629-8478-6b2d6d14ce51",
+              "targetStep": "/api/3/workflow_steps/1a29e9ca-8a3b-55da-abdc-4f99dfda3abf",
+              "sourceStep": "/api/3/workflow_steps/af68f5d1-7cf2-5c10-b431-bb9046f022ef",
               "label": "An NSG with this name already exists",
               "isExecuted": false,
               "group": null,
-              "uuid": "d96289ef-4edf-583a-b87c-d441816bd46c"
+              "uuid": "abe0cc97-4797-5a22-8b68-5ea1a8454514"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Name Taken -> Create Test NSG",
-              "targetStep": "/api/3/workflow_steps/5784a4f2-8cf8-5bf4-b4aa-11ab978f0aaf",
-              "sourceStep": "/api/3/workflow_steps/0186f854-9773-5629-8478-6b2d6d14ce51",
+              "targetStep": "/api/3/workflow_steps/97c48a00-c034-5819-815f-6e8c8053466b",
+              "sourceStep": "/api/3/workflow_steps/af68f5d1-7cf2-5c10-b431-bb9046f022ef",
               "label": "Else",
               "isExecuted": false,
               "group": null,
-              "uuid": "a54381ed-dc92-539f-b758-5624dd9e2df7"
+              "uuid": "a2c27a24-3a2d-5371-9d5e-839e219016e1"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Create Test NSG -> Read Test NSG",
-              "targetStep": "/api/3/workflow_steps/df0d3f53-29e2-5cf0-98b6-f79d4029b972",
-              "sourceStep": "/api/3/workflow_steps/5784a4f2-8cf8-5bf4-b4aa-11ab978f0aaf",
+              "targetStep": "/api/3/workflow_steps/300f26bf-d1ba-5488-88c7-d9b8c9bf8e50",
+              "sourceStep": "/api/3/workflow_steps/97c48a00-c034-5819-815f-6e8c8053466b",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "e8b4a0d9-2678-5c66-87b6-8cd80a8eb8ba"
+              "uuid": "dbf629f7-c911-5c6f-b959-f4ca87c60778"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Read Test NSG -> Delete Test NSG",
-              "targetStep": "/api/3/workflow_steps/10bd158c-4bec-59fe-abd4-c87d1ce4f469",
-              "sourceStep": "/api/3/workflow_steps/df0d3f53-29e2-5cf0-98b6-f79d4029b972",
+              "targetStep": "/api/3/workflow_steps/da37e799-0445-5029-b948-3b08840994f2",
+              "sourceStep": "/api/3/workflow_steps/300f26bf-d1ba-5488-88c7-d9b8c9bf8e50",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "46ac1b23-1b52-5d18-8107-a50b59c1fb08"
+              "uuid": "e0aacb7d-deb7-591d-bd7b-223a99090fef"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Delete Test NSG -> Mark Retired",
-              "targetStep": "/api/3/workflow_steps/a98f5e46-fb28-5654-aeb0-af9c08f3d549",
-              "sourceStep": "/api/3/workflow_steps/10bd158c-4bec-59fe-abd4-c87d1ce4f469",
+              "targetStep": "/api/3/workflow_steps/7ff99d30-d030-509a-9c2b-9f77252c49e5",
+              "sourceStep": "/api/3/workflow_steps/da37e799-0445-5029-b948-3b08840994f2",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "6708ab0d-96f0-5856-8ffc-87e43f0dd6b3"
+              "uuid": "00767ccc-ae73-50bf-931f-be4c509b5710"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Mark Retired -> End Provision",
-              "targetStep": "/api/3/workflow_steps/f35a916f-d44c-5491-8e2a-f88761b3109c",
-              "sourceStep": "/api/3/workflow_steps/a98f5e46-fb28-5654-aeb0-af9c08f3d549",
+              "targetStep": "/api/3/workflow_steps/fe68f6d6-a3a9-5590-a240-991d93b18690",
+              "sourceStep": "/api/3/workflow_steps/7ff99d30-d030-509a-9c2b-9f77252c49e5",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "2ccf6fb2-e07f-5388-ae83-1ad1f3731d0b"
+              "uuid": "f4dd62da-616b-566b-a476-a4e0bf5be53c"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Mark Already Present -> End Provision",
-              "targetStep": "/api/3/workflow_steps/f35a916f-d44c-5491-8e2a-f88761b3109c",
-              "sourceStep": "/api/3/workflow_steps/6ca3a360-a3ab-5afa-9d46-06126497fa94",
+              "targetStep": "/api/3/workflow_steps/fe68f6d6-a3a9-5590-a240-991d93b18690",
+              "sourceStep": "/api/3/workflow_steps/1a29e9ca-8a3b-55da-abdc-4f99dfda3abf",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "51df8082-c003-59fe-8086-53cec8a40ae7"
+              "uuid": "0d04230a-43ac-5217-9f55-f8764f0efaf7"
             }
           ],
           "groups": [],
           "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
           "playbookOrigin": null,
           "isEditable": true,
-          "uuid": "36ca9a3b-49cb-59ff-be5b-35a9f9705837",
+          "uuid": "564f72b9-f6c7-5503-a11f-4ede652e8804",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Network Security Group v2: List of Subscriptions",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the List of Subscriptions operation of the Azure Network Security Group v2 connector and returns a readable summary. Inputs: none. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1796687358,
+          "collection": "/api/3/workflow_collections/db6db334-26d0-5202-9a0b-e8fe0d55b067",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/af24d183-d522-55c2-9ca7-724cf377453e",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "title": "Azure Network Security Group v2: List of Subscriptions",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "a8069fcc-990f-56b9-8097-bdc2d99aff56",
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "af24d183-d522-55c2-9ca7-724cf377453e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-network-security-group-v2",
+                "operation": "list_of_subscriptions",
+                "version": "2.0.3",
+                "name": "Azure Network Security Group v2",
+                "operationTitle": "List of Subscriptions",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "7aa57194-020c-5555-9a6d-b8a2e9ca0831"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "List of Subscriptions result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "6f65ee9c-3aac-513b-aac1-3e745d78d411"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "67071f6b-39b9-5733-9964-8460faac6b6a"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/7aa57194-020c-5555-9a6d-b8a2e9ca0831",
+              "sourceStep": "/api/3/workflow_steps/af24d183-d522-55c2-9ca7-724cf377453e",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "3bb955ef-8ee1-5d7f-805b-0c1851fce76f"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/6f65ee9c-3aac-513b-aac1-3e745d78d411",
+              "sourceStep": "/api/3/workflow_steps/7aa57194-020c-5555-9a6d-b8a2e9ca0831",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "710cfa1a-8f5a-5f29-8885-fe5725b5b185"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/67071f6b-39b9-5733-9964-8460faac6b6a",
+              "sourceStep": "/api/3/workflow_steps/6f65ee9c-3aac-513b-aac1-3e745d78d411",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "b499060e-ea8e-5906-8b48-e7363498e765"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "cef4e87e-cb77-5cf8-b00b-5f2ba73464ee",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Network Security Group v2: Get Subscription Info",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Get Subscription Info operation of the Azure Network Security Group v2 connector and returns a readable summary. Inputs: subscription_id. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "subscription_id"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796687358,
+          "collection": "/api/3/workflow_collections/db6db334-26d0-5202-9a0b-e8fe0d55b067",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/74606fb0-4783-55b2-91dc-3da27b41d760",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "subscription_id",
+                    "type": "string",
+                    "label": "Subscription ID",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Network Security Group v2: Get Subscription Info",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "fc84c392-6b37-515e-8bd2-9bc123cf2cd6",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "subscription_id": "{{vars.request.data[\"subscription_id\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "74606fb0-4783-55b2-91dc-3da27b41d760"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-network-security-group-v2",
+                "operation": "get_subscription_info",
+                "params": {
+                  "subscription_id": "{{ vars.input.params.subscription_id }}"
+                },
+                "version": "2.0.3",
+                "name": "Azure Network Security Group v2",
+                "operationTitle": "Get Subscription Info",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "bc00198d-c38e-5f20-ae76-838c4e66b8b1"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Get Subscription Info result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "758bfb7c-8c14-58cb-87eb-fd597fe910b3"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "0c06dbff-ab44-59ea-a3c7-809db82d9dce"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/bc00198d-c38e-5f20-ae76-838c4e66b8b1",
+              "sourceStep": "/api/3/workflow_steps/74606fb0-4783-55b2-91dc-3da27b41d760",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "2f1c8a86-1dc3-5b2a-b9ca-f758dfb8e180"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/758bfb7c-8c14-58cb-87eb-fd597fe910b3",
+              "sourceStep": "/api/3/workflow_steps/bc00198d-c38e-5f20-ae76-838c4e66b8b1",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "3dc5c988-dd86-5d8c-a0f3-ee64b84d76fb"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/0c06dbff-ab44-59ea-a3c7-809db82d9dce",
+              "sourceStep": "/api/3/workflow_steps/758bfb7c-8c14-58cb-87eb-fd597fe910b3",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "e35694ed-63c9-522a-9c65-81cc268d34af"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "190cebe2-9dc1-54a2-a4db-a821ef160c7e",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Network Security Group v2: List of Resource Groups",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the List of Resource Groups operation of the Azure Network Security Group v2 connector and returns a readable summary. Inputs: subscription_id. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "subscription_id"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796687358,
+          "collection": "/api/3/workflow_collections/db6db334-26d0-5202-9a0b-e8fe0d55b067",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/71e417b9-90d2-5749-922d-95bdab389a55",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "subscription_id",
+                    "type": "string",
+                    "label": "Subscription ID",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Network Security Group v2: List of Resource Groups",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "6fcd4a81-c9c3-5514-a546-400e002c6dcf",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "subscription_id": "{{vars.request.data[\"subscription_id\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "71e417b9-90d2-5749-922d-95bdab389a55"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-network-security-group-v2",
+                "operation": "list_of_resource_groups",
+                "params": {
+                  "subscription_id": "{{ vars.input.params.subscription_id }}"
+                },
+                "version": "2.0.3",
+                "name": "Azure Network Security Group v2",
+                "operationTitle": "List of Resource Groups",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "863bda87-3ca0-5858-b840-2334088416ef"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "List of Resource Groups result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "1b80f797-1e3e-5492-98f2-33882fe9bd3f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "cde916c0-4097-551a-af80-2eab9d0460d8"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/863bda87-3ca0-5858-b840-2334088416ef",
+              "sourceStep": "/api/3/workflow_steps/71e417b9-90d2-5749-922d-95bdab389a55",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "6851654f-d02a-5aa7-a865-809f8a1aaded"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/1b80f797-1e3e-5492-98f2-33882fe9bd3f",
+              "sourceStep": "/api/3/workflow_steps/863bda87-3ca0-5858-b840-2334088416ef",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "30122c94-ee2c-521e-9eb1-0afdee33c16c"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/cde916c0-4097-551a-af80-2eab9d0460d8",
+              "sourceStep": "/api/3/workflow_steps/1b80f797-1e3e-5492-98f2-33882fe9bd3f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "7526973b-e85f-5de5-9f28-0f7bea98d8b8"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "8513e745-2642-517c-b8ff-232cab8165bc",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Network Security Group v2: Get Resource Group Info",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Get Resource Group Info operation of the Azure Network Security Group v2 connector and returns a readable summary. Inputs: subscription_id, resource_group_name. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "subscription_id",
+            "resource_group_name"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796687358,
+          "collection": "/api/3/workflow_collections/db6db334-26d0-5202-9a0b-e8fe0d55b067",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/57d99325-2a14-537a-b4f5-c79c2396b7a3",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "subscription_id",
+                    "type": "string",
+                    "label": "Subscription ID",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "resource_group_name",
+                    "type": "string",
+                    "label": "Resource Group Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Network Security Group v2: Get Resource Group Info",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "d94f0582-eda1-52a3-8849-284310cfdc18",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "subscription_id": "{{vars.request.data[\"subscription_id\"]}}",
+                      "resource_group_name": "{{vars.request.data[\"resource_group_name\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "57d99325-2a14-537a-b4f5-c79c2396b7a3"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-network-security-group-v2",
+                "operation": "get_resource_group_info",
+                "params": {
+                  "subscription_id": "{{ vars.input.params.subscription_id }}",
+                  "resource_group_name": "{{ vars.input.params.resource_group_name }}"
+                },
+                "version": "2.0.3",
+                "name": "Azure Network Security Group v2",
+                "operationTitle": "Get Resource Group Info",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "cae09ce4-1fc5-581f-b0b9-3dd2899d0996"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Get Resource Group Info result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "4593e859-f616-5130-b9c1-e13e7adcc6c9"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "433c278f-ad3b-5559-ae18-b5a0d48bc3cd"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/cae09ce4-1fc5-581f-b0b9-3dd2899d0996",
+              "sourceStep": "/api/3/workflow_steps/57d99325-2a14-537a-b4f5-c79c2396b7a3",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "4ed33776-17b9-5bc1-b0d0-07e131ae22ad"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/4593e859-f616-5130-b9c1-e13e7adcc6c9",
+              "sourceStep": "/api/3/workflow_steps/cae09ce4-1fc5-581f-b0b9-3dd2899d0996",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "16f114d6-b6b5-5284-8263-81dc9ad96af0"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/433c278f-ad3b-5559-ae18-b5a0d48bc3cd",
+              "sourceStep": "/api/3/workflow_steps/4593e859-f616-5130-b9c1-e13e7adcc6c9",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "1d33ec85-c669-50e5-843e-4c2f3d583842"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "55127441-f6fe-588e-81b8-6175693459f1",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Network Security Group v2: List of Locations",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the List of Locations operation of the Azure Network Security Group v2 connector and returns a readable summary. Inputs: subscription_id. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "subscription_id"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796687358,
+          "collection": "/api/3/workflow_collections/db6db334-26d0-5202-9a0b-e8fe0d55b067",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/cf9cea69-0c23-5281-bc24-a3c8e403ec11",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "subscription_id",
+                    "type": "string",
+                    "label": "Subscription ID",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Network Security Group v2: List of Locations",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "fd9f6c49-3e71-5202-8603-032b717dd13b",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "subscription_id": "{{vars.request.data[\"subscription_id\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "cf9cea69-0c23-5281-bc24-a3c8e403ec11"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-network-security-group-v2",
+                "operation": "list_of_locations",
+                "params": {
+                  "subscription_id": "{{ vars.input.params.subscription_id }}"
+                },
+                "version": "2.0.3",
+                "name": "Azure Network Security Group v2",
+                "operationTitle": "List of Locations",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "3718fdfc-5ad4-5f44-a071-784715dd241f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "List of Locations result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "e9462290-80db-5fc9-b33c-5a382c541bf9"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "c7429925-526d-568e-8c6e-ee2df5cdb7e2"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/3718fdfc-5ad4-5f44-a071-784715dd241f",
+              "sourceStep": "/api/3/workflow_steps/cf9cea69-0c23-5281-bc24-a3c8e403ec11",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c28998ae-2dec-5dbb-af88-7c9f8e01cb01"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/e9462290-80db-5fc9-b33c-5a382c541bf9",
+              "sourceStep": "/api/3/workflow_steps/3718fdfc-5ad4-5f44-a071-784715dd241f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "16be7941-5d48-59bb-8ac8-5ffb4ec93692"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/c7429925-526d-568e-8c6e-ee2df5cdb7e2",
+              "sourceStep": "/api/3/workflow_steps/e9462290-80db-5fc9-b33c-5a382c541bf9",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "95e46015-de07-5a04-9b0b-b5d673321b91"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "ff96e81a-c65f-55ab-abce-949f0cbdca60",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Network Security Group v2: List of Network Security Groups",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the List of Network Security Groups operation of the Azure Network Security Group v2 connector and returns a readable summary. Inputs: subscription_id, resource_group_name. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "subscription_id",
+            "resource_group_name"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796687358,
+          "collection": "/api/3/workflow_collections/db6db334-26d0-5202-9a0b-e8fe0d55b067",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/09287dc7-977a-592f-a953-c56b0fee4325",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "subscription_id",
+                    "type": "string",
+                    "label": "Subscription ID",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "resource_group_name",
+                    "type": "string",
+                    "label": "Resource Group Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Network Security Group v2: List of Network Security Groups",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "58813abf-4803-5559-a347-8eac807a43f2",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "subscription_id": "{{vars.request.data[\"subscription_id\"]}}",
+                      "resource_group_name": "{{vars.request.data[\"resource_group_name\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "09287dc7-977a-592f-a953-c56b0fee4325"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-network-security-group-v2",
+                "operation": "list_of_network_security_groups",
+                "params": {
+                  "subscription_id": "{{ vars.input.params.subscription_id }}",
+                  "resource_group_name": "{{ vars.input.params.resource_group_name }}"
+                },
+                "version": "2.0.3",
+                "name": "Azure Network Security Group v2",
+                "operationTitle": "List of Network Security Groups",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "c7afafb4-3feb-57c9-a6d6-86e1099ee963"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "List of Network Security Groups result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "adab418a-db39-575e-9a9c-0ee7f84cb1c6"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "8536093c-bcca-5527-8432-37b03e97a9c1"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/c7afafb4-3feb-57c9-a6d6-86e1099ee963",
+              "sourceStep": "/api/3/workflow_steps/09287dc7-977a-592f-a953-c56b0fee4325",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "75a82184-4c56-583d-ad86-65dfe156ab2f"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/adab418a-db39-575e-9a9c-0ee7f84cb1c6",
+              "sourceStep": "/api/3/workflow_steps/c7afafb4-3feb-57c9-a6d6-86e1099ee963",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f9b835dc-8a5b-5caa-bf69-4f3117b343a1"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/8536093c-bcca-5527-8432-37b03e97a9c1",
+              "sourceStep": "/api/3/workflow_steps/adab418a-db39-575e-9a9c-0ee7f84cb1c6",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "567aabeb-a1d3-565a-b0b7-50a1e1d51558"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "79fa7742-89ee-536f-b343-13efe28cd3cb",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Network Security Group v2: Execute API Request",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Execute API Request operation of the Azure Network Security Group v2 connector and returns a readable summary. Inputs: endpoint, method, query_params, request_body. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "endpoint",
+            "method",
+            "query_params",
+            "request_body"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796687358,
+          "collection": "/api/3/workflow_collections/db6db334-26d0-5202-9a0b-e8fe0d55b067",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/d2fd3aa7-8ae6-5eab-9409-b8c000ade87f",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "endpoint",
+                    "type": "string",
+                    "label": "Endpoint",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "method",
+                    "type": "string",
+                    "label": "Method",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "query_params",
+                    "type": "string",
+                    "label": "Query Parameters",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "request_body",
+                    "type": "string",
+                    "label": "Request Body",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Network Security Group v2: Execute API Request",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "c85a7d03-a4f4-5ca8-9cb3-ecae1232a312",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "endpoint": "{{vars.request.data[\"endpoint\"]}}",
+                      "method": "{{vars.request.data[\"method\"]}}",
+                      "query_params": "{{vars.request.data[\"query_params\"]}}",
+                      "request_body": "{{vars.request.data[\"request_body\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "d2fd3aa7-8ae6-5eab-9409-b8c000ade87f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-network-security-group-v2",
+                "operation": "execute_api_request",
+                "params": {
+                  "endpoint": "{{ vars.input.params.endpoint }}",
+                  "method": "{{ vars.input.params.method }}",
+                  "query_params": "{{ vars.input.params.query_params }}",
+                  "request_body": "{{ vars.input.params.request_body }}"
+                },
+                "version": "2.0.3",
+                "name": "Azure Network Security Group v2",
+                "operationTitle": "Execute API Request",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "ec7e2b5c-cbd4-5015-8ca9-47e0ef232f36"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Execute API Request result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "0f57272a-fd68-5faf-92fb-545d82181d3a"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "6d3fa6b0-17bf-5429-aac2-747743ea60ff"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/ec7e2b5c-cbd4-5015-8ca9-47e0ef232f36",
+              "sourceStep": "/api/3/workflow_steps/d2fd3aa7-8ae6-5eab-9409-b8c000ade87f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "b5a6a556-e99d-5b9a-92cc-ab3aca5ae854"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/0f57272a-fd68-5faf-92fb-545d82181d3a",
+              "sourceStep": "/api/3/workflow_steps/ec7e2b5c-cbd4-5015-8ca9-47e0ef232f36",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f30dec07-f058-5372-b84e-f2d0ee71a57d"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/6d3fa6b0-17bf-5429-aac2-747743ea60ff",
+              "sourceStep": "/api/3/workflow_steps/0f57272a-fd68-5faf-92fb-545d82181d3a",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "cd15b5e2-0722-5654-833d-95570d1f8cfb"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "46ce4150-55f9-514c-9f68-3c40532d927d",
           "owners": [],
           "isPrivate": false
         }

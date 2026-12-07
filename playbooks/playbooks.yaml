@@ -13,7 +13,7 @@
 # Live runs need the connector configured with an Entra ID app registration that holds Network
 # Contributor on the resource group the playbooks touch (see README.md).
 
-collection: Azure Network Security Group v2 - use cases
+collection: Sample - Azure Network Security Group v2 - 2.0.3
 description: >-
   Use-case playbooks for the "Azure Network Security Group v2" connector: inventory, block a source
   address with a deny rule, roll the block back, and a provision-and-retire test. Clone these into your
@@ -477,4 +477,255 @@ playbooks:
           nsg_name: "{{ vars.nsg_name }}"
 
       - name: End Provision
+        type: end
+
+  - name: "Azure Network Security Group v2: List of Subscriptions"
+    description: >-
+      Runs the List of Subscriptions operation of the Azure Network Security Group v2 connector and returns a readable
+      summary. Inputs: none. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: []
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Azure Network Security Group v2: List of Subscriptions"
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: azure-network-security-group-v2
+        operation: list_of_subscriptions
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "List of Subscriptions result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Azure Network Security Group v2: Get Subscription Info"
+    description: >-
+      Runs the Get Subscription Info operation of the Azure Network Security Group v2 connector and returns a readable
+      summary. Inputs: subscription_id. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [subscription_id]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Azure Network Security Group v2: Get Subscription Info"
+        inputVariables:
+          - {name: subscription_id, type: string, label: "Subscription ID"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: azure-network-security-group-v2
+        operation: get_subscription_info
+        params:
+          subscription_id: "{{ vars.input.params.subscription_id }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Get Subscription Info result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Azure Network Security Group v2: List of Resource Groups"
+    description: >-
+      Runs the List of Resource Groups operation of the Azure Network Security Group v2 connector and returns a readable
+      summary. Inputs: subscription_id. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [subscription_id]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Azure Network Security Group v2: List of Resource Groups"
+        inputVariables:
+          - {name: subscription_id, type: string, label: "Subscription ID"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: azure-network-security-group-v2
+        operation: list_of_resource_groups
+        params:
+          subscription_id: "{{ vars.input.params.subscription_id }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "List of Resource Groups result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Azure Network Security Group v2: Get Resource Group Info"
+    description: >-
+      Runs the Get Resource Group Info operation of the Azure Network Security Group v2 connector and returns a readable
+      summary. Inputs: subscription_id, resource_group_name. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [subscription_id, resource_group_name]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Azure Network Security Group v2: Get Resource Group Info"
+        inputVariables:
+          - {name: subscription_id, type: string, label: "Subscription ID"}
+          - {name: resource_group_name, type: string, label: "Resource Group Name"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: azure-network-security-group-v2
+        operation: get_resource_group_info
+        params:
+          subscription_id: "{{ vars.input.params.subscription_id }}"
+          resource_group_name: "{{ vars.input.params.resource_group_name }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Get Resource Group Info result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Azure Network Security Group v2: List of Locations"
+    description: >-
+      Runs the List of Locations operation of the Azure Network Security Group v2 connector and returns a readable
+      summary. Inputs: subscription_id. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [subscription_id]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Azure Network Security Group v2: List of Locations"
+        inputVariables:
+          - {name: subscription_id, type: string, label: "Subscription ID"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: azure-network-security-group-v2
+        operation: list_of_locations
+        params:
+          subscription_id: "{{ vars.input.params.subscription_id }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "List of Locations result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Azure Network Security Group v2: List of Network Security Groups"
+    description: >-
+      Runs the List of Network Security Groups operation of the Azure Network Security Group v2 connector and returns a readable
+      summary. Inputs: subscription_id, resource_group_name. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [subscription_id, resource_group_name]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Azure Network Security Group v2: List of Network Security Groups"
+        inputVariables:
+          - {name: subscription_id, type: string, label: "Subscription ID"}
+          - {name: resource_group_name, type: string, label: "Resource Group Name"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: azure-network-security-group-v2
+        operation: list_of_network_security_groups
+        params:
+          subscription_id: "{{ vars.input.params.subscription_id }}"
+          resource_group_name: "{{ vars.input.params.resource_group_name }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "List of Network Security Groups result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Azure Network Security Group v2: Execute API Request"
+    description: >-
+      Runs the Execute API Request operation of the Azure Network Security Group v2 connector and returns a readable
+      summary. Inputs: endpoint, method, query_params, request_body. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [endpoint, method, query_params, request_body]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Azure Network Security Group v2: Execute API Request"
+        inputVariables:
+          - {name: endpoint, type: string, label: "Endpoint"}
+          - {name: method, type: string, label: "Method"}
+          - {name: query_params, type: string, label: "Query Parameters"}
+          - {name: request_body, type: string, label: "Request Body"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: azure-network-security-group-v2
+        operation: execute_api_request
+        params:
+          endpoint: "{{ vars.input.params.endpoint }}"
+          method: "{{ vars.input.params.method }}"
+          query_params: "{{ vars.input.params.query_params }}"
+          request_body: "{{ vars.input.params.request_body }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Execute API Request result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
         type: end
