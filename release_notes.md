@@ -6,6 +6,8 @@ Sample playbooks now cover every operation: 7 per-operation playbooks were added
 
 No connector code changed. Verification: offline tests and compile/validate. The new playbooks have not been run against a live box.
 
+Every operation now declares an output_schema: a blanked sample of its recorded response, so the shelf quality grade counts all 14 operations. Samples come from the recorded success mocks (the "output" of each capture). No connector code changed.
+
 ## 2.0.2
 
 - Fix: the token cache is keyed by the client secret as well as the tenant and client ID (as a SHA-256 digest; the secret is never stored). A configuration with a wrong secret used to reuse another configuration's still-valid token and succeed.

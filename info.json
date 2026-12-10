@@ -90,7 +90,10 @@
       "visible": false,
       "category": "read",
       "parameters": [],
-      "output_schema": []
+      "output_schema": {
+        "connected": false,
+        "subscription_count": 0
+      }
     },
     {
       "operation": "list_of_subscriptions",
@@ -100,7 +103,17 @@
       "visible": true,
       "category": "read",
       "parameters": [],
-      "output_schema": []
+      "output_schema": {
+        "count": 0,
+        "subscriptions": [
+          {
+            "display_name": "",
+            "state": "",
+            "subscription_id": "",
+            "tenant_id": ""
+          }
+        ]
+      }
     },
     {
       "operation": "get_subscription_info",
@@ -120,7 +133,12 @@
           "description": "Subscription GUID, for example from List of Subscriptions."
         }
       ],
-      "output_schema": []
+      "output_schema": {
+        "displayName": "",
+        "state": "",
+        "subscriptionId": "",
+        "tenantId": ""
+      }
     },
     {
       "operation": "list_of_resource_groups",
@@ -140,7 +158,17 @@
           "description": "Subscription GUID, for example from List of Subscriptions."
         }
       ],
-      "output_schema": []
+      "output_schema": {
+        "count": 0,
+        "resource_groups": [
+          {
+            "id": "",
+            "location": "",
+            "name": "",
+            "tags": null
+          }
+        ]
+      }
     },
     {
       "operation": "get_resource_group_info",
@@ -169,7 +197,12 @@
           "description": "Name of the resource group that holds the Network Security Group."
         }
       ],
-      "output_schema": []
+      "output_schema": {
+        "id": "",
+        "location": "",
+        "name": "",
+        "tags": null
+      }
     },
     {
       "operation": "list_of_locations",
@@ -189,7 +222,12 @@
           "description": "Subscription GUID, for example from List of Subscriptions."
         }
       ],
-      "output_schema": []
+      "output_schema": {
+        "count": 0,
+        "locations": [
+          ""
+        ]
+      }
     },
     {
       "operation": "create_network_security_group",
@@ -254,7 +292,66 @@
           "description": "Optional JSON object of tags."
         }
       ],
-      "output_schema": []
+      "output_schema": {
+        "etag": "",
+        "id": "",
+        "location": "",
+        "name": "",
+        "properties": {
+          "defaultSecurityRules": [
+            {
+              "etag": "",
+              "id": "",
+              "name": "",
+              "properties": {
+                "access": "",
+                "description": "",
+                "destinationAddressPrefix": "",
+                "destinationAddressPrefixes": [],
+                "destinationPortRange": "",
+                "destinationPortRanges": [],
+                "direction": "",
+                "priority": 0,
+                "protocol": "",
+                "provisioningState": "",
+                "sourceAddressPrefix": "",
+                "sourceAddressPrefixes": [],
+                "sourcePortRange": "",
+                "sourcePortRanges": []
+              },
+              "type": ""
+            }
+          ],
+          "provisioningState": "",
+          "resourceGuid": "",
+          "securityRules": [
+            {
+              "etag": "",
+              "id": "",
+              "name": "",
+              "properties": {
+                "access": "",
+                "description": "",
+                "destinationAddressPrefix": "",
+                "destinationAddressPrefixes": [],
+                "destinationPortRange": "",
+                "destinationPortRanges": [],
+                "direction": "",
+                "priority": 0,
+                "protocol": "",
+                "provisioningState": "",
+                "sourceAddressPrefix": "",
+                "sourceAddressPrefixes": [],
+                "sourcePortRange": "",
+                "sourcePortRanges": []
+              },
+              "type": ""
+            }
+          ]
+        },
+        "tags": null,
+        "type": ""
+      }
     },
     {
       "operation": "update_network_security_group",
@@ -323,7 +420,66 @@
           "description": "JSON array of rule names to delete (Delete Rules)."
         }
       ],
-      "output_schema": []
+      "output_schema": {
+        "etag": "",
+        "id": "",
+        "location": "",
+        "name": "",
+        "properties": {
+          "defaultSecurityRules": [
+            {
+              "etag": "",
+              "id": "",
+              "name": "",
+              "properties": {
+                "access": "",
+                "description": "",
+                "destinationAddressPrefix": "",
+                "destinationAddressPrefixes": [],
+                "destinationPortRange": "",
+                "destinationPortRanges": [],
+                "direction": "",
+                "priority": 0,
+                "protocol": "",
+                "provisioningState": "",
+                "sourceAddressPrefix": "",
+                "sourceAddressPrefixes": [],
+                "sourcePortRange": "",
+                "sourcePortRanges": []
+              },
+              "type": ""
+            }
+          ],
+          "provisioningState": "",
+          "resourceGuid": "",
+          "securityRules": [
+            {
+              "etag": "",
+              "id": "",
+              "name": "",
+              "properties": {
+                "access": "",
+                "description": "",
+                "destinationAddressPrefix": "",
+                "destinationAddressPrefixes": [],
+                "destinationPortRange": "",
+                "destinationPortRanges": [],
+                "direction": "",
+                "priority": 0,
+                "protocol": "",
+                "provisioningState": "",
+                "sourceAddressPrefix": "",
+                "sourceAddressPrefixes": [],
+                "sourcePortRange": "",
+                "sourcePortRanges": []
+              },
+              "type": ""
+            }
+          ]
+        },
+        "tags": null,
+        "type": ""
+      }
     },
     {
       "operation": "delete_network_security_group",
@@ -361,7 +517,11 @@
           "description": "Name of the Network Security Group."
         }
       ],
-      "output_schema": []
+      "output_schema": {
+        "deleted": false,
+        "nsg_name": "",
+        "result": ""
+      }
     },
     {
       "operation": "list_of_network_security_groups",
@@ -390,7 +550,75 @@
           "description": "Empty lists the whole subscription."
         }
       ],
-      "output_schema": []
+      "output_schema": {
+        "count": 0,
+        "network_security_groups": [
+          {
+            "etag": "",
+            "id": "",
+            "location": "",
+            "name": "",
+            "properties": {
+              "defaultSecurityRules": [
+                {
+                  "etag": "",
+                  "id": "",
+                  "name": "",
+                  "properties": {
+                    "access": "",
+                    "description": "",
+                    "destinationAddressPrefix": "",
+                    "destinationAddressPrefixes": [],
+                    "destinationPortRange": "",
+                    "destinationPortRanges": [],
+                    "direction": "",
+                    "priority": 0,
+                    "protocol": "",
+                    "provisioningState": "",
+                    "sourceAddressPrefix": "",
+                    "sourceAddressPrefixes": [],
+                    "sourcePortRange": "",
+                    "sourcePortRanges": []
+                  },
+                  "type": ""
+                }
+              ],
+              "provisioningState": "",
+              "resourceGuid": "",
+              "securityRules": [
+                {
+                  "etag": "",
+                  "id": "",
+                  "name": "",
+                  "properties": {
+                    "access": "",
+                    "destinationAddressPrefix": "",
+                    "destinationAddressPrefixes": [],
+                    "destinationPortRange": "",
+                    "destinationPortRanges": [],
+                    "direction": "",
+                    "priority": 0,
+                    "protocol": "",
+                    "provisioningState": "",
+                    "sourceAddressPrefix": "",
+                    "sourceAddressPrefixes": [],
+                    "sourcePortRange": "",
+                    "sourcePortRanges": []
+                  },
+                  "type": ""
+                }
+              ],
+              "subnets": [
+                {
+                  "id": ""
+                }
+              ]
+            },
+            "tags": null,
+            "type": ""
+          }
+        ]
+      }
     },
     {
       "operation": "list_of_network_security_groups_only_names",
@@ -419,7 +647,12 @@
           "description": "Empty lists the whole subscription."
         }
       ],
-      "output_schema": []
+      "output_schema": {
+        "count": 0,
+        "names": [
+          ""
+        ]
+      }
     },
     {
       "operation": "get_network_security_group_info",
@@ -457,7 +690,70 @@
           "description": "Name of the Network Security Group."
         }
       ],
-      "output_schema": []
+      "output_schema": {
+        "etag": "",
+        "id": "",
+        "location": "",
+        "name": "",
+        "properties": {
+          "defaultSecurityRules": [
+            {
+              "etag": "",
+              "id": "",
+              "name": "",
+              "properties": {
+                "access": "",
+                "description": "",
+                "destinationAddressPrefix": "",
+                "destinationAddressPrefixes": [],
+                "destinationPortRange": "",
+                "destinationPortRanges": [],
+                "direction": "",
+                "priority": 0,
+                "protocol": "",
+                "provisioningState": "",
+                "sourceAddressPrefix": "",
+                "sourceAddressPrefixes": [],
+                "sourcePortRange": "",
+                "sourcePortRanges": []
+              },
+              "type": ""
+            }
+          ],
+          "provisioningState": "",
+          "resourceGuid": "",
+          "securityRules": [
+            {
+              "etag": "",
+              "id": "",
+              "name": "",
+              "properties": {
+                "access": "",
+                "destinationAddressPrefix": "",
+                "destinationAddressPrefixes": [],
+                "destinationPortRange": "",
+                "destinationPortRanges": [],
+                "direction": "",
+                "priority": 0,
+                "protocol": "",
+                "provisioningState": "",
+                "sourceAddressPrefix": "",
+                "sourceAddressPrefixes": [],
+                "sourcePortRange": "",
+                "sourcePortRanges": []
+              },
+              "type": ""
+            }
+          ],
+          "subnets": [
+            {
+              "id": ""
+            }
+          ]
+        },
+        "tags": null,
+        "type": ""
+      }
     },
     {
       "operation": "list_of_rule_names_in_a_nsg",
@@ -495,7 +791,12 @@
           "description": "Name of the Network Security Group."
         }
       ],
-      "output_schema": []
+      "output_schema": {
+        "count": 0,
+        "rule_names": [
+          ""
+        ]
+      }
     },
     {
       "operation": "execute_api_request",
@@ -549,7 +850,17 @@
           "description": "Optional JSON request body."
         }
       ],
-      "output_schema": []
+      "output_schema": {
+        "response": {
+          "id": "",
+          "location": "",
+          "name": "",
+          "properties": {
+            "provisioningState": ""
+          },
+          "type": ""
+        }
+      }
     }
   ]
 }
