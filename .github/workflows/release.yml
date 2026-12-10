@@ -1,0 +1,94 @@
+name: Release
+
+# Builds the importable connector tarball and publishes a GitHub release.
+# - push a version tag (v1.2.3 or release/1.2.3): builds that tag and releases it
+# - manual run with a tag input: (re)builds an existing tag and releases it
+# The tag must equal info.json's version. The tarball is <name>-<version with
+# underscores>.tgz: FortiSOAR's importer misreads a filename with more than one dot.
+
+on:
+  push:
+    tags: [ 'v*', 'release/*' ]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to release
+        required: true
+
+permissions:
+  contents: write
+
+env:
+  PKG_DIR: .
+  # Development-only paths never shipped in the tarball (package root relative).
+  EXCLUDE: tests docs fixtures mocks tools scripts live.yaml Makefile .coveragerc pytest.ini requirements-dev.txt README.md .gitignore .github
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Resolve tag
+        id: tag
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+        run: echo "tag=${INPUT_TAG:-$GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.tag.outputs.tag }}
+
+      - name: Check tag matches info.json
+        id: meta
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          version="${TAG#release/}"; version="${version#v}"
+          name=$(jq -r .name "$PKG_DIR/info.json")
+          declared=$(jq -r .version "$PKG_DIR/info.json")
+          if [ "$version" != "$declared" ]; then
+            echo "::error::tag $TAG does not match info.json version $declared"; exit 1
+          fi
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tgz=${name}-${version//./_}.tgz" >> "$GITHUB_OUTPUT"
+
+      - name: Build tarball
+        env:
+          NAME: ${{ steps.meta.outputs.name }}
+          TGZ: ${{ steps.meta.outputs.tgz }}
+        run: |
+          stage="$RUNNER_TEMP/stage/$NAME"; mkdir -p "$stage"
+          cd "$PKG_DIR"
+          git ls-files | while read -r f; do
+            top="${f%%/*}"
+            case " $EXCLUDE " in *" $top "*) continue;; esac
+            mkdir -p "$stage/$(dirname "$f")"; cp "$f" "$stage/$f"
+          done
+          cd "$RUNNER_TEMP/stage"
+          tar --exclude='__pycache__' --exclude='*.pyc' -czf "$GITHUB_WORKSPACE/$TGZ" "$NAME"
+          tar -tzf "$GITHUB_WORKSPACE/$TGZ"
+
+      - name: Extract release notes for this version
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          awk -v v="$VERSION" '
+            /^#/ { if (found) exit; if (index($0, v)) { found=1 } }
+            found { print }
+          ' "$PKG_DIR/release_notes.md" > notes.md
+          [ -s notes.md ] || echo "Release $VERSION" > notes.md
+          cat notes.md
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+          TGZ: ${{ steps.meta.outputs.tgz }}
+          NAME: ${{ steps.meta.outputs.name }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$TGZ" --clobber
+          else
+            gh release create "$TAG" "$TGZ" --verify-tag --title "$NAME $VERSION" --notes-file notes.md
+          fi
