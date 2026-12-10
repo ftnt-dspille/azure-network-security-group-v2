@@ -43,7 +43,7 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - name: Static load check
         env:
-          LOADCHECK_REF: 8c6b598780d0f8b5d54eae73e4b7997add86cc25
+          LOADCHECK_REF: cfb6fb56abfc32dec6f06dbdb687f00bc3780ec8
         run: |
           base="https://raw.githubusercontent.com/ftnt-dspille/soarshelf/${LOADCHECK_REF}/pipeline/src/soarshelf"
           mkdir -p "$RUNNER_TEMP/lc"
