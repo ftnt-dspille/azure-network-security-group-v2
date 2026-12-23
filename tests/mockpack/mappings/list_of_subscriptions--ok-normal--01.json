@@ -1,0 +1,71 @@
+{
+  "name": "list_of_subscriptions ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/subscriptions",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2022-12-01"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "80bbda67-d9d7-5ea6-963f-fed51f7c813f"
+    },
+    "jsonBody": {
+      "value": [
+        {
+          "id": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183",
+          "authorizationSource": "REDACTED",
+          "managedByTenants": [],
+          "subscriptionId": "be6619e1-31f6-52d3-8184-eb63f10fa183",
+          "tenantId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+          "displayName": "Azure subscription 1",
+          "state": "Enabled",
+          "subscriptionPolicies": {
+            "locationPlacementId": "Public_2014-09-01",
+            "quotaId": "FreeTrial_2014-09-01",
+            "spendingLimit": "On"
+          },
+          "promotions": [
+            {
+              "category": "freetier",
+              "endDateTime": "1970-01-01T18:08:34.946Z"
+            }
+          ]
+        }
+      ],
+      "count": {
+        "type": "Total",
+        "value": 1
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_of_subscriptions",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2022-12-01"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "arm"
+    }
+  },
+  "scenarioName": "list_of_subscriptions--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

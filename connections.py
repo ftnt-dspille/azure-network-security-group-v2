@@ -17,7 +17,7 @@ from __future__ import annotations
 import hashlib
 import threading
 import time
-from urllib.parse import unquote, urlparse
+from urllib.parse import unquote, urlparse, urlsplit
 
 import requests
 
@@ -45,6 +45,24 @@ def set_recorder(fn):
     """Install (or clear with None) the exchange recorder used by the live capture tool."""
     global _recorder
     _recorder = fn
+
+
+def override_base(value, default: str, label: str) -> str:
+    """The base URL of an optional override field. Empty means the real service (``default``); anything else
+    must be an http(s) URL with no credentials, query or fragment, so a mock server or proxy can stand in."""
+    value = str(value or '').strip()
+    if not value:
+        return default
+    try:
+        parts = urlsplit(value)
+        valid = (parts.scheme in ('http', 'https') and bool(parts.hostname) and not parts.username
+                 and not parts.password and not parts.query and not parts.fragment)
+    except ValueError:
+        valid = False
+    if not valid:
+        raise ConnectorError('%s must be an http or https URL without credentials, query or fragment: %r'
+                             % (label, value))
+    return value.rstrip('/')
 
 
 def normalize_url(value: str, default: str) -> str:
@@ -97,6 +115,9 @@ class AzureNetworkSecurityGroupClient:
     def __init__(self, config: dict, session=None):
         self.resource = normalize_url(config.get('resource'), DEFAULT_RESOURCE)
         self.authority = normalize_url(config.get('authority_host'), DEFAULT_AUTHORITY)
+        # Optional overrides (empty = the real Azure hosts) so a mock server can stand in for demos and tests.
+        self.resource = override_base(config.get('api_base_url'), self.resource, 'API base URL (override)')
+        self.authority = override_base(config.get('auth_base_url'), self.authority, 'Authority base URL (override)')
         self.tenant_id = (config.get('tenant_id') or '').strip()
         self.client_id = (config.get('client_id') or '').strip()
         self.client_secret = config.get('client_secret') or ''

@@ -9,7 +9,7 @@
   "data": [
     {
       "@type": "WorkflowCollection",
-      "name": "Sample - Azure Network Security Group v2 - 2.0.3",
+      "name": "Sample - Azure Network Security Group v2 - 2.0.4",
       "description": "Use-case playbooks for the \"Azure Network Security Group v2\" connector: inventory, block a source address with a deny rule, roll the block back, and a provision-and-retire test. Clone these into your own collection before editing; the sample collection is replaced on connector upgrade.",
       "visible": true,
       "image": null,
@@ -140,7 +140,7 @@
                   "resource_group_name": "{{ vars.resource_group_name }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"names\": [\n      \"nsg-example\"\n    ],\n    \"count\": 1\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"list_of_network_security_groups_only_names\"\n}",
-                "version": "2.0.3",
+                "version": "2.0.4",
                 "name": "Azure Network Security Group v2",
                 "operationTitle": "List of Network Security Group Names",
                 "step_variables": [],
@@ -194,7 +194,7 @@
                   "nsg_name": "{{ vars.nsg_name }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example\",\n    \"name\": \"nsg-example\",\n    \"type\": \"Microsoft.Network/networkSecurityGroups\",\n    \"location\": \"eastus\",\n    \"properties\": {\n      \"securityRules\": [\n        {\n          \"name\": \"allow-https-inbound\"\n        }\n      ]\n    }\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"get_network_security_group_info\"\n}",
-                "version": "2.0.3",
+                "version": "2.0.4",
                 "name": "Azure Network Security Group v2",
                 "operationTitle": "Get Network Security Group Info",
                 "step_variables": [],
@@ -494,7 +494,7 @@
                   "nsg_name": "{{ vars.nsg_name }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"rule_names\": [\n      \"allow-https-inbound\",\n      \"allow-ssh-mgmt\",\n      \"deny-telnet\"\n    ],\n    \"count\": 3\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"list_of_rule_names_in_a_nsg\"\n}",
-                "version": "2.0.3",
+                "version": "2.0.4",
                 "name": "Azure Network Security Group v2",
                 "operationTitle": "List of Rule Names in a Network Security Group",
                 "step_variables": [],
@@ -563,7 +563,7 @@
                   ]
                 },
                 "mock_result": "{\n  \"data\": {\n    \"name\": \"nsg-example\",\n    \"type\": \"Microsoft.Network/networkSecurityGroups\",\n    \"location\": \"eastus\",\n    \"properties\": {\n      \"securityRules\": [\n        {\n          \"name\": \"block-203-0-113-10\"\n        }\n      ]\n    }\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"update_network_security_group\"\n}",
-                "version": "2.0.3",
+                "version": "2.0.4",
                 "name": "Azure Network Security Group v2",
                 "operationTitle": "Update Network Security Group",
                 "step_variables": [],
@@ -852,7 +852,7 @@
                   "nsg_name": "{{ vars.nsg_name }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"rule_names\": [\n      \"allow-https-inbound\",\n      \"allow-ssh-mgmt\",\n      \"deny-telnet\",\n      \"block-203-0-113-10\"\n    ],\n    \"count\": 4\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"list_of_rule_names_in_a_nsg\"\n}",
-                "version": "2.0.3",
+                "version": "2.0.4",
                 "name": "Azure Network Security Group v2",
                 "operationTitle": "List of Rule Names in a Network Security Group",
                 "step_variables": [],
@@ -910,7 +910,7 @@
                   ]
                 },
                 "mock_result": "{\n  \"data\": {\n    \"name\": \"nsg-example\",\n    \"type\": \"Microsoft.Network/networkSecurityGroups\",\n    \"location\": \"eastus\",\n    \"properties\": {\n      \"securityRules\": [\n        {\n          \"name\": \"allow-https-inbound\"\n        }\n      ]\n    }\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"update_network_security_group\"\n}",
-                "version": "2.0.3",
+                "version": "2.0.4",
                 "name": "Azure Network Security Group v2",
                 "operationTitle": "Update Network Security Group",
                 "step_variables": [],
@@ -1196,7 +1196,7 @@
                   "resource_group_name": "{{ vars.resource_group_name }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"names\": [\n      \"nsg-example\"\n    ],\n    \"count\": 1\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"list_of_network_security_groups_only_names\"\n}",
-                "version": "2.0.3",
+                "version": "2.0.4",
                 "name": "Azure Network Security Group v2",
                 "operationTitle": "List of Network Security Group Names",
                 "step_variables": [],
@@ -1252,7 +1252,7 @@
                   "security_rules": []
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created\",\n    \"name\": \"nsg-example-created\",\n    \"type\": \"Microsoft.Network/networkSecurityGroups\",\n    \"location\": \"eastus\",\n    \"properties\": {}\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"create_network_security_group\"\n}",
-                "version": "2.0.3",
+                "version": "2.0.4",
                 "name": "Azure Network Security Group v2",
                 "operationTitle": "Create Network Security Group",
                 "step_variables": [],
@@ -1279,7 +1279,7 @@
                   "nsg_name": "{{ vars.nsg_name }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-example-created\",\n    \"name\": \"nsg-example-created\",\n    \"type\": \"Microsoft.Network/networkSecurityGroups\",\n    \"location\": \"eastus\",\n    \"properties\": {}\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"get_network_security_group_info\"\n}",
-                "version": "2.0.3",
+                "version": "2.0.4",
                 "name": "Azure Network Security Group v2",
                 "operationTitle": "Get Network Security Group Info",
                 "step_variables": [],
@@ -1306,7 +1306,7 @@
                   "nsg_name": "{{ vars.nsg_name }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"deleted\": true,\n    \"nsg_name\": \"nsg-example-created\",\n    \"result\": \"nsg-example-created deleted\"\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"delete_network_security_group\"\n}",
-                "version": "2.0.3",
+                "version": "2.0.4",
                 "name": "Azure Network Security Group v2",
                 "operationTitle": "Delete Network Security Group",
                 "step_variables": [],
@@ -1550,7 +1550,7 @@
               "arguments": {
                 "connector": "azure-network-security-group-v2",
                 "operation": "list_of_subscriptions",
-                "version": "2.0.3",
+                "version": "2.0.4",
                 "name": "Azure Network Security Group v2",
                 "operationTitle": "List of Subscriptions",
                 "step_variables": [],
@@ -1724,7 +1724,7 @@
                 "params": {
                   "subscription_id": "{{ vars.input.params.subscription_id }}"
                 },
-                "version": "2.0.3",
+                "version": "2.0.4",
                 "name": "Azure Network Security Group v2",
                 "operationTitle": "Get Subscription Info",
                 "step_variables": [],
@@ -1898,7 +1898,7 @@
                 "params": {
                   "subscription_id": "{{ vars.input.params.subscription_id }}"
                 },
-                "version": "2.0.3",
+                "version": "2.0.4",
                 "name": "Azure Network Security Group v2",
                 "operationTitle": "List of Resource Groups",
                 "step_variables": [],
@@ -2082,7 +2082,7 @@
                   "subscription_id": "{{ vars.input.params.subscription_id }}",
                   "resource_group_name": "{{ vars.input.params.resource_group_name }}"
                 },
-                "version": "2.0.3",
+                "version": "2.0.4",
                 "name": "Azure Network Security Group v2",
                 "operationTitle": "Get Resource Group Info",
                 "step_variables": [],
@@ -2256,7 +2256,7 @@
                 "params": {
                   "subscription_id": "{{ vars.input.params.subscription_id }}"
                 },
-                "version": "2.0.3",
+                "version": "2.0.4",
                 "name": "Azure Network Security Group v2",
                 "operationTitle": "List of Locations",
                 "step_variables": [],
@@ -2440,7 +2440,7 @@
                   "subscription_id": "{{ vars.input.params.subscription_id }}",
                   "resource_group_name": "{{ vars.input.params.resource_group_name }}"
                 },
-                "version": "2.0.3",
+                "version": "2.0.4",
                 "name": "Azure Network Security Group v2",
                 "operationTitle": "List of Network Security Groups",
                 "step_variables": [],
@@ -2644,7 +2644,7 @@
                   "query_params": "{{ vars.input.params.query_params }}",
                   "request_body": "{{ vars.input.params.request_body }}"
                 },
-                "version": "2.0.3",
+                "version": "2.0.4",
                 "name": "Azure Network Security Group v2",
                 "operationTitle": "Execute API Request",
                 "step_variables": [],

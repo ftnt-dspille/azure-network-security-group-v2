@@ -1,0 +1,44 @@
+{
+  "name": "delete_network_security_group ok-normal step 2",
+  "priority": 5,
+  "request": {
+    "method": "DELETE",
+    "urlPath": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example/providers/Microsoft.Network/networkSecurityGroups/nsg-mockpack-tw",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2024-05-01"
+      }
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "location": "https://management.azure.com/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/providers/Microsoft.Network/locations/eastus/operationResults/6a61ba9e-edc1-594c-91b0-684a52debe11?api-version=2024-05-01&t=639332056511783814&c=MIIHkTCCBnmgAwIBAgIRAPKIBaNWe6DYkaXuU8zrrA4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEyMTExNzI0NDNaFw0yNzAzMDYyMzI0NDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx1dT61HUoFLya6olm0SGUI94z6DsTegcnvV6ySJz19RRUW9KJml08fz_xonk9r1Gt9C5Am7dNpipABX675y4hLC-r2WGLvonnxgpFplz3HLAPJB4ftaGzy9mE-OmQ52Jrfg1WoHQIKm1JOdO-7QTh9SZr2QHJHvKC0j8oMn7H7Ms6VVjYBjL9OzSIHfBFdUQUoUKHRTJyyc7ycplydaniOvuYB_-PAdLGZPMlH1U94T39oIyuhbo8VGqkaFgsHm5wzUhdwrD06wosbXC_cWNHIePrHAqwSr633VmZtt0dvXyP3GKNDyJrkkUsjMUzqIFoLtlPQyrdlal_mQrcIM5SQIDAQABo4IEjjCCBIowgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUpkF2STLLGZqmABS-jMsZK9NHEhUwHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGuBgNVHR8EggGlMIIBoTBooGagZIZiaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwaqBooGaGZGh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwWaBXoFWGU2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yL2N1cnJlbnQuY3JsMG6gbKBqhmhodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMi9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQA9BGOb_8pMBg9aDnNT5uv7It9Skvg1_r8jLmFRA1i5mfsYoDnk9V9nLg4DKGtfSHDIAnhRjPR-hl1XCnAe6HGnBCzsUWFrfDSVq7Fa0mfEBt7wtD2Xq7eyO7qMbQ4wKlpFgPWBjGzz_g8jBM7OLe6jn9X8d9IRrCvI-exIMnp3lqxjXbBehah2iCML0zcTyaMEY89VKk9lkjM7MYy3HyPd1sEE88lD2nifba-83GHcIdG0WPis43RhyvCI2nXqJZ2LFQiYuk-VIT7KnJ8F6YrMX0K7t4Oa3UP5X5L3PPqLMOBpEFYskj_-ZOXCCoAeps7ucroHlFUKX7dW2s_A6mOz&s=enAo5nKFzic6UzMHqlLHqRq1JNVg-KENANQBY_FaAHjgxdaV9_vNML4eWYcJZsrWehzTO95nHMZ19-vdWjA__DVkfesKR9ZHuh_1TRuNERdy24kmZLReC5_SUbGBY2qt9pfIXC5b6R--UBf84MpXw6U0AQjPMnfGmaY0ambF8h46uPRmEo9SXBjFr4BmLZ6i4khj7E4a0PXXPxVPGpfYS_a_A15Nqa9f-W0iRTJUy8G7l_PnRx1UcFBlr6oPYh6xI-7285FDre2LB52iIumTbOaJkqELTuRpBYTXqTYVScS9vaG4Qwx_9AdKmad5duNn9FJPBhAmUVd930Fen_3nQg&h=axurRnJHb_yQFrQKxX8Gel783gH2SlYimPxiv3tQ-Tg",
+      "retry-after": "1",
+      "x-ms-request-id": "6a61ba9e-edc1-594c-91b0-684a52debe11"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "delete_network_security_group",
+      "case": "ok-normal",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2024-05-01"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "arm"
+    }
+  },
+  "scenarioName": "delete_network_security_group--ok-normal",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

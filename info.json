@@ -1,7 +1,7 @@
 {
   "name": "azure-network-security-group-v2",
   "label": "Azure Network Security Group v2",
-  "version": "2.0.3",
+  "version": "2.0.4",
   "description": "Manage Azure Network Security Groups: list subscriptions, resource groups and locations; create, read, update (add or delete security rules), list and delete Network Security Groups; list rule names; and call any Azure Resource Manager endpoint with the connector's own token. Authenticates with a Microsoft Entra ID app registration (client credentials: tenant ID, client ID, client secret). Grant the app Network Contributor on the resource groups it manages. Major version 2: typed operations, client-credentials authentication only, subscription GUIDs instead of display names, and a generic Execute API Request operation.",
   "publisher": "Fortinet",
   "category": "Cloud Security",
@@ -57,6 +57,28 @@
         "visible": true,
         "description": "Entra ID login endpoint. Leave the default for public Azure.",
         "value": "https://login.microsoftonline.com"
+      },
+      {
+        "title": "Authority Base URL (override)",
+        "name": "auth_base_url",
+        "type": "text",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "value": "",
+        "description": "Microsoft Entra ID login URL, for example https://login.microsoftonline.com. Leave empty for the real service; set to a mock server for demos and tests.",
+        "tooltip": "Microsoft Entra ID login URL, for example https://login.microsoftonline.com. Leave empty for the real service; set to a mock server for demos and tests."
+      },
+      {
+        "title": "API Base URL (override)",
+        "name": "api_base_url",
+        "type": "text",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "value": "",
+        "description": "Azure Resource Manager URL that calls are sent to, for example https://management.azure.com. Leave empty for the real service; set to a mock server for demos and tests.",
+        "tooltip": "Azure Resource Manager URL that calls are sent to, for example https://management.azure.com. Leave empty for the real service; set to a mock server for demos and tests."
       },
       {
         "title": "Verify SSL",

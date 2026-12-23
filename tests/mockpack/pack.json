@@ -1,0 +1,40 @@
+{
+  "schema_version": "1",
+  "name": "azure-network-security-group-v2",
+  "version": "2.0.3",
+  "vendor": "Azure Resource Manager (Network)",
+  "product": "Azure Network Security Groups",
+  "connector": "manage-azure-network-security-groups",
+  "operations": [
+    "health_check",
+    "list_of_subscriptions",
+    "get_subscription_info",
+    "list_of_resource_groups",
+    "get_resource_group_info",
+    "list_of_locations",
+    "create_network_security_group",
+    "update_network_security_group",
+    "delete_network_security_group",
+    "list_of_network_security_groups",
+    "list_of_network_security_groups_only_names",
+    "get_network_security_group_info",
+    "list_of_rule_names_in_a_nsg",
+    "execute_api_request"
+  ],
+  "data_class": "tenant",
+  "recorded_at": null,
+  "sources": [
+    {
+      "vendor": "Azure Resource Manager (Network)",
+      "api_version": "2023-09-01"
+    }
+  ],
+  "api_version": "2023-09-01",
+  "hosts": {
+    "login": "https://login.microsoftonline.com",
+    "arm": "https://management.azure.com"
+  },
+  "match": {
+    "query": "relaxed"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "get_resource_group_info ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2021-04-01"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "2836cc94-546a-572a-9335-92bf07434550"
+    },
+    "jsonBody": {
+      "id": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example",
+      "name": "rg-example",
+      "type": "Microsoft.Resources/resourceGroups",
+      "location": "eastus",
+      "properties": {
+        "provisioningState": "Succeeded"
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_resource_group_info",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2021-04-01"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "arm"
+    }
+  },
+  "scenarioName": "get_resource_group_info--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

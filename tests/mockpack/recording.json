@@ -1,0 +1,380 @@
+{
+  "_about": "Recording plan for mockpack record. $env:NAME values come from a local env file at run time and are never stored.",
+  "data_class": "tenant",
+  "connector_config": {
+    "tenant_id": "$env:M365_TENANT_ID",
+    "client_id": "$env:M365_CLIENT_ID",
+    "client_secret": "$env:M365_CLIENT_SECRET",
+    "resource": "https://management.azure.com",
+    "verify_ssl": true,
+    "timeout": "60"
+  },
+  "source": {
+    "vendor": "Azure Resource Manager (Microsoft.Network)",
+    "api_version": "2023-09-01",
+    "docs": "https://learn.microsoft.com/rest/api/virtualnetwork/network-security-groups"
+  },
+  "cases": [
+    {
+      "operation": "health_check",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {},
+      "writes": false
+    },
+    {
+      "operation": "health_check",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED-wrong-on-purpose"
+      },
+      "params": {},
+      "note": "Wrong client secret on purpose.",
+      "writes": false
+    },
+    {
+      "operation": "list_of_subscriptions",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {},
+      "writes": false
+    },
+    {
+      "operation": "list_of_subscriptions",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED-wrong-on-purpose"
+      },
+      "params": {},
+      "note": "Wrong client secret on purpose.",
+      "writes": false
+    },
+    {
+      "operation": "get_subscription_info",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "subscription_id": "$env:MC_SUB_ID"
+      },
+      "writes": false
+    },
+    {
+      "operation": "get_subscription_info",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "subscription_id": "7b5e151a-0dc4-50fd-b691-360f35f13756"
+      },
+      "note": "A well formed subscription the app cannot see: ARM answers 404 SubscriptionNotFound.",
+      "writes": false
+    },
+    {
+      "operation": "list_of_resource_groups",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "subscription_id": "$env:MC_SUB_ID"
+      },
+      "writes": false
+    },
+    {
+      "operation": "get_resource_group_info",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "subscription_id": "$env:MC_SUB_ID",
+        "resource_group_name": "rg-example"
+      },
+      "writes": false
+    },
+    {
+      "operation": "get_resource_group_info",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "subscription_id": "$env:MC_SUB_ID",
+        "resource_group_name": "rg-does-not-exist-example"
+      },
+      "note": "The app holds no read scope on a resource group that does not exist: ARM answers 403 AuthorizationFailed (Microsoft.Resources/subscriptions/resourceGroups/read).",
+      "writes": false
+    },
+    {
+      "operation": "list_of_locations",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "subscription_id": "$env:MC_SUB_ID"
+      },
+      "writes": false
+    },
+    {
+      "operation": "list_of_network_security_groups",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "subscription_id": "$env:MC_SUB_ID",
+        "resource_group_name": "rg-example"
+      },
+      "writes": false
+    },
+    {
+      "operation": "list_of_network_security_groups",
+      "case": "ok-subscription",
+      "kind": "success",
+      "variant": "subscription",
+      "params": {
+        "subscription_id": "$env:MC_SUB_ID"
+      },
+      "note": "Without a resource group the whole subscription is listed.",
+      "writes": false
+    },
+    {
+      "operation": "list_of_network_security_groups_only_names",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "subscription_id": "$env:MC_SUB_ID",
+        "resource_group_name": "rg-example"
+      },
+      "writes": false
+    },
+    {
+      "operation": "list_of_network_security_groups_only_names",
+      "case": "ok-subscription",
+      "kind": "success",
+      "variant": "subscription",
+      "params": {
+        "subscription_id": "$env:MC_SUB_ID"
+      },
+      "writes": false
+    },
+    {
+      "operation": "get_network_security_group_info",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "subscription_id": "$env:MC_SUB_ID",
+        "resource_group_name": "rg-example",
+        "nsg_name": "nsg-example"
+      },
+      "writes": false
+    },
+    {
+      "operation": "get_network_security_group_info",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "subscription_id": "$env:MC_SUB_ID",
+        "resource_group_name": "rg-example",
+        "nsg_name": "nsg-does-not-exist-example"
+      },
+      "note": "Microsoft.Network/networkSecurityGroups/read: an unknown NSG answers 404 ResourceNotFound.",
+      "writes": false
+    },
+    {
+      "operation": "list_of_rule_names_in_a_nsg",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "subscription_id": "$env:MC_SUB_ID",
+        "resource_group_name": "rg-example",
+        "nsg_name": "nsg-example"
+      },
+      "writes": false
+    },
+    {
+      "operation": "list_of_rule_names_in_a_nsg",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "subscription_id": "$env:MC_SUB_ID",
+        "resource_group_name": "rg-example",
+        "nsg_name": "nsg-does-not-exist-example"
+      },
+      "writes": false
+    },
+    {
+      "operation": "create_network_security_group",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "subscription_id": "$env:MC_SUB_ID",
+        "resource_group_name": "rg-example",
+        "nsg_name": "nsg-mockpack-tw",
+        "location": "eastus",
+        "security_rules": [
+          {
+            "name": "block-example-range",
+            "priority": 300,
+            "direction": "Inbound",
+            "access": "Deny",
+            "protocol": "Tcp",
+            "source_address_prefix": "203.0.113.0/24",
+            "destination_address_prefix": "*",
+            "source_port_range": "*",
+            "destination_port_range": "445",
+            "description": "Example rule"
+          }
+        ]
+      },
+      "note": "Needs Microsoft.Network/networkSecurityGroups/write (Network Contributor). Throwaway NSG, deleted below.",
+      "writes": true,
+      "throwaway_ids": [
+        "nsg-mockpack-tw"
+      ]
+    },
+    {
+      "operation": "update_network_security_group",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "subscription_id": "$env:MC_SUB_ID",
+        "resource_group_name": "rg-example",
+        "nsg_name": "nsg-mockpack-tw",
+        "operation_to_perform_on_network_security_group": "Add Rules",
+        "security_rules": [
+          {
+            "name": "block-example-host",
+            "priority": 290,
+            "direction": "Inbound",
+            "access": "Deny",
+            "protocol": "Tcp",
+            "source_address_prefix": "203.0.113.10",
+            "destination_address_prefix": "*",
+            "source_port_range": "*",
+            "destination_port_range": "*",
+            "description": "Example rule"
+          }
+        ]
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "nsg-mockpack-tw"
+      ]
+    },
+    {
+      "operation": "update_network_security_group",
+      "case": "ok-delete-rules",
+      "kind": "success",
+      "variant": "delete-rules",
+      "params": {
+        "subscription_id": "$env:MC_SUB_ID",
+        "resource_group_name": "rg-example",
+        "nsg_name": "nsg-mockpack-tw",
+        "operation_to_perform_on_network_security_group": "Delete Rules",
+        "rules_to_delete": [
+          "block-example-host"
+        ]
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "nsg-mockpack-tw"
+      ]
+    },
+    {
+      "operation": "update_network_security_group",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "subscription_id": "$env:MC_SUB_ID",
+        "resource_group_name": "rg-example",
+        "nsg_name": "nsg-does-not-exist-example",
+        "operation_to_perform_on_network_security_group": "Add Rules",
+        "security_rules": [
+          {
+            "name": "x",
+            "priority": 290,
+            "direction": "Inbound",
+            "access": "Deny",
+            "protocol": "Tcp",
+            "source_address_prefix": "203.0.113.10",
+            "destination_address_prefix": "*",
+            "source_port_range": "*",
+            "destination_port_range": "*",
+            "description": "Example rule"
+          }
+        ]
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "nsg-does-not-exist-example"
+      ]
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "endpoint": "$env:MC_NSG_RG_PATH",
+        "method": "GET"
+      },
+      "writes": false
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "endpoint": "$env:MC_NSG_OTHER_RG_PATH",
+        "method": "GET"
+      },
+      "note": "A resource group where the app holds no role: ARM answers 403 AuthorizationFailed.",
+      "writes": false
+    },
+    {
+      "operation": "delete_network_security_group",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "subscription_id": "$env:MC_SUB_ID",
+        "resource_group_name": "rg-example",
+        "nsg_name": "nsg-mockpack-tw"
+      },
+      "note": "Azure deletes asynchronously.",
+      "writes": true,
+      "throwaway_ids": [
+        "nsg-mockpack-tw"
+      ]
+    },
+    {
+      "operation": "delete_network_security_group",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "subscription_id": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+        "resource_group_name": "rg-example",
+        "nsg_name": "nsg-does-not-exist-example"
+      },
+      "note": "Unknown subscription: ARM answers 404 SubscriptionNotFound.",
+      "writes": true,
+      "throwaway_ids": [
+        "nsg-does-not-exist-example"
+      ]
+    }
+  ]
+}

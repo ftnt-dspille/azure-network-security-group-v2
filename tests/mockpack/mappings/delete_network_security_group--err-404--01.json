@@ -1,0 +1,49 @@
+{
+  "name": "delete_network_security_group err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/subscriptions/30afe981-1909-5866-adce-78891f2ba6c6/resourceGroups/rg-example/providers/Microsoft.Network/networkSecurityGroups/nsg-does-not-exist-example",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2024-05-01"
+      }
+    }
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "7695900e-6e3e-5413-a9c9-0ca6950da065"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "SubscriptionNotFound",
+        "message": "The subscription '30afe981-1909-5866-adce-78891f2ba6c6' could not be found."
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "delete_network_security_group",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2024-05-01"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "arm"
+    }
+  },
+  "scenarioName": "delete_network_security_group--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

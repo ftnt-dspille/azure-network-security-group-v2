@@ -1,0 +1,49 @@
+{
+  "name": "get_subscription_info err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/subscriptions/30afe981-1909-5866-adce-78891f2ba6c6",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2022-12-01"
+      }
+    }
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "44ff3105-97dd-575c-9a94-dba022b0be55"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "SubscriptionNotFound",
+        "message": "The subscription '30afe981-1909-5866-adce-78891f2ba6c6' could not be found."
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_subscription_info",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2022-12-01"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "arm"
+    }
+  },
+  "scenarioName": "get_subscription_info--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

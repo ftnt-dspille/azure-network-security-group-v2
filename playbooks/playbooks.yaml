@@ -13,7 +13,7 @@
 # Live runs need the connector configured with an Entra ID app registration that holds Network
 # Contributor on the resource group the playbooks touch (see README.md).
 
-collection: Sample - Azure Network Security Group v2 - 2.0.3
+collection: Sample - Azure Network Security Group v2 - 2.0.4
 description: >-
   Use-case playbooks for the "Azure Network Security Group v2" connector: inventory, block a source
   address with a deny rule, roll the block back, and a provision-and-retire test. Clone these into your
